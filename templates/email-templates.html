@@ -78,7 +78,7 @@
         <h5 class="mb-0 fs-6 fw-bold text-dark"><i class="bi bi-file-earmark-code me-2 text-primary"></i>Kho Mẫu Thư (Email Templates)</h5>
       </div>
       <div>
-        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#newTemplateModal">
+        <button class="btn btn-primary btn-sm" onclick="openCreateTemplateModal()">
           <i class="bi bi-plus-circle me-1"></i> Tạo mẫu thư mới
         </button>
       </div>
@@ -119,6 +119,7 @@
           <div class="card-footer bg-white d-flex justify-content-between py-2">
             <button class="btn btn-outline-primary btn-sm" onclick="previewTemplate({{ t.id }})"><i class="bi bi-eye me-1"></i>Xem trước</button>
             <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-secondary" onclick="openEditTemplateModal({{ t.id }})" title="Chỉnh sửa mẫu thư"><i class="bi bi-pencil"></i></button>
               <button class="btn btn-outline-danger" onclick="deleteTemplate({{ t.id }}, '{{ t.name }}')" title="Xóa mẫu thư"><i class="bi bi-trash"></i></button>
             </div>
           </div>
@@ -135,16 +136,17 @@
     </div>
   </main>
 
-  <!-- MODAL TẠO MẪU MỚI THỰC TẾ -->
-  <div class="modal fade" id="newTemplateModal" tabindex="-1" aria-hidden="true">
+  <!-- MODAL SOẠN THẢO / CHỈNH SỬA MẪU THƯ -->
+  <div class="modal fade" id="templateModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
         <div class="modal-header bg-light">
-          <h5 class="modal-title fs-6 fw-bold"><i class="bi bi-plus-circle me-2 text-primary"></i>Soạn thảo mẫu email mới</h5>
+          <h5 class="modal-title fs-6 fw-bold" id="templateModalTitle"><i class="bi bi-file-earmark-code me-2 text-primary"></i>Soạn thảo mẫu email mới</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body">
-          <form id="newTemplateForm">
+          <form id="templateForm">
+            <input type="hidden" id="tplId" value="">
             <div class="row g-3 mb-3">
               <div class="col-md-8">
                 <label class="form-label small fw-semibold">Tên mẫu thư <span class="text-danger">*</span></label>
@@ -164,16 +166,24 @@
               <div class="col-12">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                   <label class="form-label small fw-semibold mb-0">Nội dung mẫu thư <span class="text-danger">*</span></label>
-                  <div class="small text-muted">Chèn nhanh: <span class="badge bg-light text-dark border cursor-pointer me-1" onclick="insertTag('{{fullname}}')">{{fullname}}</span> <span class="badge bg-light text-dark border cursor-pointer" onclick="insertTag('{{email}}')">{{email}}</span></div>
+                  <div class="small text-muted">
+                    Chèn nhanh:
+                    <span class="badge bg-light text-dark border cursor-pointer me-1" onclick="insertTag('{{fullname}}')">{{fullname}}</span>
+                    <span class="badge bg-light text-dark border cursor-pointer me-1" onclick="insertTag('{{email}}')">{{email}}</span>
+                    <span class="badge bg-light text-dark border cursor-pointer" onclick="insertTag('{{date}}')">{{date}}</span>
+                  </div>
                 </div>
                 <textarea id="tplContent" class="form-control font-monospace" rows="10" placeholder="<h3>Xin chào {{fullname}},</h3>&#10;<p>Cảm ơn bạn đã đăng ký dịch vụ của chúng tôi.</p>" required></textarea>
               </div>
             </div>
           </form>
         </div>
-        <div class="modal-footer bg-light py-2">
-          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Hủy</button>
-          <button type="button" class="btn btn-primary btn-sm" onclick="submitCreateTemplate()"><i class="bi bi-save me-1"></i>Lưu vào hệ thống</button>
+        <div class="modal-footer bg-light py-2 d-flex justify-content-between">
+          <button type="button" class="btn btn-outline-info btn-sm" onclick="previewCurrentEditor()"><i class="bi bi-eye me-1"></i>Xem trước nội dung đang soạn</button>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Hủy</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveTemplate" onclick="saveTemplate()"><i class="bi bi-save me-1"></i>Lưu vào hệ thống</button>
+          </div>
         </div>
       </div>
     </div>
@@ -192,7 +202,7 @@
             <div><strong>Tên mẫu:</strong> <span id="previewTplName"></span></div>
             <div><strong>Tiêu đề hiển thị:</strong> <span id="previewTplSubject" class="text-primary fw-medium"></span></div>
           </div>
-          <div class="border rounded p-3" id="previewTplBody" style="min-height: 200px; background: #fff;"></div>
+          <div class="border rounded p-3" id="previewTplBody" style="min-height: 200px; max-height: 400px; overflow-y: auto; background: #fff;"></div>
         </div>
         <div class="modal-footer bg-light py-2">
           <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
