@@ -39,11 +39,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
       const statusBox = document.getElementById('testMailStatus');
       const statusText = document.getElementById('testMailStatusText');
-      
+      const spinner = document.getElementById('testMailSpinner');
+
       statusBox.className = 'alert alert-info small py-2 mb-0';
       statusBox.classList.remove('d-none');
-      statusText.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Đang kết nối SMTP và gửi email thực tế...';
+      if (spinner) spinner.classList.remove('d-none');
+      statusText.textContent = 'Đang kết nối SMTP và gửi email thực tế...';
       btnSendTestMail.disabled = true;
+      btnSendTestMail.innerHTML = '<i class="bi bi-hourglass-split me-1"></i>Đang gửi...';
 
       try {
         const response = await fetch('/dashboard/send-test', {
@@ -54,6 +57,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const result = await response.json();
 
         btnSendTestMail.disabled = false;
+        btnSendTestMail.innerHTML = '<i class="bi bi-send me-1"></i>Gửi ngay';
         statusBox.classList.add('d-none');
 
         if (result.success) {
@@ -67,13 +71,16 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
           statusBox.className = 'alert alert-danger small py-2 mb-0';
           statusBox.classList.remove('d-none');
+          if (spinner) spinner.classList.add('d-none');
           statusText.innerHTML = `<i class="bi bi-exclamation-triangle me-1"></i>${result.message}`;
           showToast(result.message, 'danger');
         }
       } catch (err) {
         btnSendTestMail.disabled = false;
+        btnSendTestMail.innerHTML = '<i class="bi bi-send me-1"></i>Gửi ngay';
         statusBox.className = 'alert alert-danger small py-2 mb-0';
         statusBox.classList.remove('d-none');
+        if (spinner) spinner.classList.add('d-none');
         statusText.innerHTML = `<i class="bi bi-x-circle me-1"></i>Lỗi kết nối: ${err.message}`;
         showToast('Lỗi kết nối máy chủ: ' + err.message, 'danger');
       }
