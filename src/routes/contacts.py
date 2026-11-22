@@ -16,17 +16,12 @@ def list_contacts():
     unsub_count = sum(1 for c in contacts if c.status == 'unsubscribed')
     bounced_count = sum(1 for c in contacts if c.status == 'bounced')
 
-    # Đảm bảo có nhóm danh bạ trong database
-    group_objs = ContactGroup.query.order_by(ContactGroup.id.asc()).all()
-    if not group_objs:
-        default_groups = [
-            ContactGroup(name='Toàn bộ khách hàng', description='Tất cả người nhận trong hệ thống'),
-            ContactGroup(name='Khách hàng thân thiết', description='Khách hàng VIP thường xuyên tương tác'),
-            ContactGroup(name='Nhân sự nội bộ', description='Danh sách nhân viên công ty')
-        ]
-        db.session.add_all(default_groups)
+    # Đảm bảo có nhóm danh bạ gốc trong database nếu bị xóa trống
+    if not ContactGroup.query.filter_by(name='Toàn bộ khách hàng').first():
+        db.session.add(ContactGroup(name='Toàn bộ khách hàng', description='Nhóm mặc định chứa tất cả người nhận'))
         db.session.commit()
-        group_objs = ContactGroup.query.order_by(ContactGroup.id.asc()).all()
+
+    group_objs = ContactGroup.query.order_by(ContactGroup.id.asc()).all()
 
     # Thống kê số lượng người nhận theo từng nhóm
     groups_data = []
