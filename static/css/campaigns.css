@@ -1,0 +1,10 @@
+/* Campaigns Page CSS */
+.campaign-code {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.progress-thin {
+  height: 6px;
+}

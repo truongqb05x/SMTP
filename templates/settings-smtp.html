@@ -3,82 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cài đặt SMTP / Gmail · Gmail Marketing</title>
+  <title>Cấu hình SMTP - Hệ thống Gửi Gmail Marketing</title>
+  
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <style>
-    body { background-color: #f4f6f9; color: #212529; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 0.925rem; }
-    .navbar-classic { background-color: #1e293b; border-bottom: 2px solid #0d6efd; min-height: 52px; }
-    .navbar-classic .navbar-brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.3px; color: #ffffff; }
-    .navbar-classic .navbar-nav { align-items: center; gap: 2px; }
-    .navbar-classic .nav-link { font-size: 0.88rem; padding: 0.4rem 0.75rem !important; border-radius: 4px; color: #cbd5e1; white-space: nowrap; display: inline-flex; align-items: center; transition: all 0.15s ease-in-out; }
-    .navbar-classic .nav-link:hover { color: #ffffff; background-color: rgba(255, 255, 255, 0.1); }
-    .navbar-classic .nav-link.active { color: #ffffff !important; background-color: #0d6efd; font-weight: 500; }
-    .card { border: 1px solid #dee2e6; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); background-color: #ffffff; }
-    .card-header { background-color: #f8f9fa; border-bottom: 1px solid #dee2e6; font-weight: 600; font-size: 0.95rem; padding: 0.75rem 1rem; }
-    footer { background-color: #ffffff; border-top: 1px solid #dee2e6; font-size: 0.85rem; color: #6c757d; }
-  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/settings.css">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-  <!-- NAV MENU -->
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-classic py-1 sticky-top">
+  <!-- ================= HEADER ================= -->
+  <header class="navbar navbar-expand-lg border-bottom sticky-top shadow-sm py-2">
     <div class="container-fluid px-lg-4">
-      <a class="navbar-brand d-flex align-items-center me-3 me-xl-4 py-1" href="index.html" title="Gmail Marketing">
-        <i class="bi bi-envelope-paper-fill text-primary fs-4"></i>
+      <a class="navbar-brand me-4" href="/" title="Trang chủ Gmail Marketing">
+        <i class="bi bi-envelope-fill"></i>
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-        <span class="navbar-toggler-icon"></span>
+
+      <button class="navbar-toggler text-white border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <i class="bi bi-list fs-5"></i>
       </button>
+
       <div class="collapse navbar-collapse" id="mainNavbar">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-speedometer2 me-1"></i> Tổng quan</a></li>
-          <li class="nav-item"><a class="nav-link" href="campaigns.html"><i class="bi bi-send me-1"></i> Chiến dịch</a></li>
-          <li class="nav-item"><a class="nav-link" href="contacts.html"><i class="bi bi-people me-1"></i> Người nhận</a></li>
-          <li class="nav-item"><a class="nav-link" href="email-templates.html"><i class="bi bi-file-earmark-text me-1"></i> Mẫu email</a></li>
-          <li class="nav-item"><a class="nav-link" href="logs.html"><i class="bi bi-clock-history me-1"></i> Nhật ký gửi</a></li>
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
+          <li class="nav-item">
+            <a class="nav-link" href="/"><i class="bi bi-speedometer2 me-1"></i>Tổng quan</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/campaigns"><i class="bi bi-send me-1"></i>Chiến dịch gửi mail</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contacts"><i class="bi bi-people me-1"></i>Danh sách người nhận</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/email-templates"><i class="bi bi-file-earmark-code me-1"></i>Mẫu email (Template)</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/logs"><i class="bi bi-clock-history me-1"></i>Nhật ký gửi</a>
+          </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">
-              <i class="bi bi-gear me-1"></i> Cấu hình
+            <a class="nav-link active dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-gear me-1"></i>Cấu hình
             </a>
-            <ul class="dropdown-menu shadow-sm">
-              <li><a class="dropdown-item active" href="settings-smtp.html"><i class="bi bi-server me-2"></i>Cài đặt SMTP / Gmail API</a></li>
-              <li><a class="dropdown-item" href="settings-quota.html"><i class="bi bi-speedometer me-2"></i>Giới hạn tốc độ gửi (Throttle)</a></li>
+            <ul class="dropdown-menu shadow">
+              <li><a class="dropdown-item active" href="/settings/smtp"><i class="bi bi-hdd-network me-2 text-primary"></i>Cấu hình SMTP</a></li>
+              <li><a class="dropdown-item" href="/settings/quota"><i class="bi bi-speedometer me-2 text-warning"></i>Hạn ngạch gửi thư</a></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="settings-blacklist.html"><i class="bi bi-shield-slash me-2"></i>Danh sách chặn (Blacklist)</a></li>
+              <li><a class="dropdown-item" href="/settings/blacklist"><i class="bi bi-shield-x me-2 text-danger"></i>Danh sách chặn (Blacklist)</a></li>
             </ul>
           </li>
         </ul>
-        <div class="d-flex align-items-center py-1">
+
+        <div class="d-flex align-items-center">
           <div class="dropdown">
-            <button class="btn btn-outline-secondary text-light btn-sm rounded-circle d-flex align-items-center justify-content-center p-0" type="button" data-bs-toggle="dropdown" title="Tài khoản: admin@domain.com" style="width: 32px; height: 32px;">
-              <i class="bi bi-person-circle fs-6"></i>
+            <button class="btn btn-outline-light btn-sm dropdown-toggle py-1 px-2" type="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
-              <li class="dropdown-header text-dark fw-bold">admin@domain.com</li>
-              <li><a class="dropdown-item" href="settings-smtp.html"><i class="bi bi-person me-2"></i>Hồ sơ &amp; SMTP</a></li>
-              <li><a class="dropdown-item" href="settings-quota.html"><i class="bi bi-sliders me-2"></i>Cấu hình gửi</a></li>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li><h6 class="dropdown-header">Quản trị viên</h6></li>
+              <li><a class="dropdown-item" href="/settings/smtp"><i class="bi bi-gear me-2"></i>Cài đặt tài khoản</a></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+              <li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
             </ul>
           </div>
         </div>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- SUB-HEADER -->
+  <!-- THANH CÔNG CỤ -->
   <div class="bg-white border-bottom py-2 mb-4">
     <div class="container-fluid px-lg-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <div class="fw-semibold text-secondary">
-        <i class="bi bi-sliders me-1"></i> Cấu hình máy chủ gửi thư &amp; Tài khoản Gmail
+      <div class="d-flex align-items-center gap-2">
+        <h5 class="mb-0 fs-6 fw-bold text-dark"><i class="bi bi-hdd-network me-2 text-primary"></i>Cấu hình Máy chủ Gửi Thư (Gmail SMTP)</h5>
       </div>
-      <div class="d-flex flex-wrap gap-2">
-        <button class="btn btn-outline-secondary btn-sm" onclick="location.reload();">
-          <i class="bi bi-arrow-clockwise me-1"></i> Tải lại
-        </button>
+      <div>
         <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#testSmtpModal">
-          <i class="bi bi-send-check me-1"></i> Kiểm tra kết nối SMTP
+          <i class="bi bi-send-check me-1"></i> Kiểm tra kết nối SMTP thực tế
         </button>
       </div>
     </div>
@@ -87,71 +88,63 @@
   <!-- NỘI DUNG CHÍNH -->
   <main class="container-fluid px-lg-4 mb-5">
     <div class="row g-4">
-      <!-- Cột trái: Form cấu hình -->
+      <!-- Cột trái: Form cấu hình thực tế -->
       <div class="col-lg-8">
         <div class="card mb-4">
-          <div class="card-header"><i class="bi bi-server me-2 text-primary"></i>Thông số kết nối Gmail SMTP</div>
+          <div class="card-header"><i class="bi bi-server me-2 text-primary"></i>Thông số kết nối Gmail SMTP thực tế</div>
           <div class="card-body">
-            <form>
+            <form id="smtpConfigForm">
               <div class="row g-3">
                 <div class="col-md-6">
-                  <label class="form-label small fw-semibold">Máy chủ SMTP (Host)</label>
-                  <input type="text" class="form-control form-control-sm" value="smtp.gmail.com">
+                  <label class="form-label small fw-semibold">Máy chủ SMTP (Host) <span class="text-danger">*</span></label>
+                  <input type="text" id="smtpHost" class="form-control form-control-sm" value="{{ setting.host if setting else 'smtp.gmail.com' }}" required>
                 </div>
                 <div class="col-md-3">
-                  <label class="form-label small fw-semibold">Cổng (Port)</label>
-                  <input type="number" class="form-control form-control-sm" value="587">
+                  <label class="form-label small fw-semibold">Cổng (Port) <span class="text-danger">*</span></label>
+                  <input type="number" id="smtpPort" class="form-control form-control-sm" value="{{ setting.port if setting else 587 }}" required>
                 </div>
                 <div class="col-md-3">
                   <label class="form-label small fw-semibold">Giao thức mã hóa</label>
-                  <select class="form-select form-select-sm">
-                    <option selected>STARTTLS (587)</option>
-                    <option>SSL/TLS (465)</option>
+                  <select id="smtpEncryption" class="form-select form-select-sm">
+                    <option value="STARTTLS" {% if setting and setting.encryption == 'STARTTLS' %}selected{% endif %}>STARTTLS (Cổng 587)</option>
+                    <option value="SSL" {% if setting and setting.encryption == 'SSL' %}selected{% endif %}>SSL/TLS (Cổng 465)</option>
                   </select>
                 </div>
 
                 <div class="col-md-6">
                   <label class="form-label small fw-semibold">Tên đăng nhập / Email Gmail <span class="text-danger">*</span></label>
-                  <input type="email" class="form-control form-control-sm" value="marketing@domain.com">
+                  <input type="email" id="smtpUsername" class="form-control form-control-sm" value="{{ setting.username if setting else '' }}" placeholder="your-email@gmail.com" required>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label small fw-semibold">Mật khẩu ứng dụng (App Password) <span class="text-danger">*</span></label>
                   <div class="input-group input-group-sm">
-                    <input type="password" class="form-control" value="abcd efgh ijkl mnop">
-                    <button class="btn btn-outline-secondary" type="button"><i class="bi bi-eye"></i></button>
+                    <input type="password" id="smtpPassword" class="form-control" value="{{ setting.password if setting else '' }}" placeholder="16 ký tự mã ứng dụng Google" required>
+                    <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility()"><i class="bi bi-eye" id="eyeIcon"></i></button>
                   </div>
-                  <div class="form-text small">Tạo trong <em>Tài khoản Google &gt; Bảo mật &gt; Mật khẩu ứng dụng (16 ký tự)</em>.</div>
+                  <div class="form-text small">Mã 16 ký tự tạo trong: <em>Tài khoản Google &gt; Bảo mật &gt; Mật khẩu ứng dụng</em>.</div>
                 </div>
 
                 <hr class="my-2">
 
                 <div class="col-md-6">
                   <label class="form-label small fw-semibold">Tên hiển thị người gửi (From Name)</label>
-                  <input type="text" class="form-control form-control-sm" value="Bộ phận Chăm sóc Khách hàng">
+                  <input type="text" id="smtpFromName" class="form-control form-control-sm" value="{{ setting.from_name if setting else 'Bộ phận Chăm sóc Khách hàng' }}">
                 </div>
                 <div class="col-md-6">
                   <label class="form-label small fw-semibold">Địa chỉ phản hồi (Reply-To)</label>
-                  <input type="email" class="form-control form-control-sm" value="support@domain.com">
+                  <input type="email" id="smtpReplyTo" class="form-control form-control-sm" value="{{ setting.reply_to if setting and setting.reply_to else '' }}" placeholder="tuychon@domain.com">
                 </div>
                 <div class="col-md-6">
                   <label class="form-label small fw-semibold">Thời gian chờ kết nối (Timeout)</label>
                   <div class="input-group input-group-sm">
-                    <input type="number" class="form-control" value="30">
+                    <input type="number" id="smtpTimeout" class="form-control" value="{{ setting.timeout if setting else 30 }}" min="5" max="60">
                     <span class="input-group-text">giây</span>
                   </div>
-                </div>
-                <div class="col-md-6">
-                  <label class="form-label small fw-semibold">Chế độ thử nghiệm (Debug Log)</label>
-                  <select class="form-select form-select-sm">
-                    <option selected>Chỉ ghi khi có lỗi</option>
-                    <option>Ghi chi tiết toàn bộ lệnh SMTP</option>
-                    <option>Tắt ghi log</option>
-                  </select>
                 </div>
               </div>
 
               <div class="mt-4 pt-2 border-top d-flex gap-2 justify-content-end">
-                <button type="reset" class="btn btn-secondary btn-sm">Khôi phục mặc định</button>
+                <button type="button" class="btn btn-outline-primary btn-sm" onclick="runDirectSmtpTest()"><i class="bi bi-send-check me-1"></i>Thử kết nối ngay</button>
                 <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-save me-1"></i>Lưu cấu hình SMTP</button>
               </div>
             </form>
@@ -162,39 +155,17 @@
       <!-- Cột phải: Hướng dẫn cấu hình -->
       <div class="col-lg-4">
         <div class="card mb-4">
-          <div class="card-header"><i class="bi bi-info-circle me-2 text-primary"></i>Hướng dẫn App Password</div>
+          <div class="card-header"><i class="bi bi-info-circle me-2 text-primary"></i>Hướng dẫn tạo Mật khẩu ứng dụng</div>
           <div class="card-body small">
             <ol class="ps-3 mb-3">
-              <li class="mb-2">Truy cập <a href="https://myaccount.google.com/" target="_blank" class="text-decoration-none">Google Account</a> của email gửi.</li>
+              <li class="mb-2">Truy cập <a href="https://myaccount.google.com/security" target="_blank" class="text-decoration-none">Tài khoản Google &gt; Bảo mật</a>.</li>
               <li class="mb-2">Bật <strong>Xác minh 2 bước (2-Step Verification)</strong>.</li>
-              <li class="mb-2">Tìm kiếm mục <strong>Mật khẩu ứng dụng (App Passwords)</strong>.</li>
-              <li class="mb-2">Tạo tên ứng dụng (VD: <em>MarketingMailer</em>) và lấy mã 16 ký tự.</li>
-              <li>Dán mã đó vào ô <strong>Mật khẩu ứng dụng</strong> ở bên cạnh.</li>
+              <li class="mb-2">Gõ tìm kiếm mục <strong>Mật khẩu ứng dụng (App Passwords)</strong>.</li>
+              <li class="mb-2">Tạo một mật khẩu ứng dụng mới (đặt tên bất kỳ, VD: <em>GmailSender</em>) và copy 16 ký tự.</li>
+              <li>Dán 16 ký tự đó vào ô <strong>Mật khẩu ứng dụng</strong> ở bên cạnh và nhấn <strong>Lưu cấu hình</strong>.</li>
             </ol>
             <div class="alert alert-warning py-2 mb-0 small">
-              <i class="bi bi-exclamation-triangle me-1"></i> Tuyệt đối không dùng mật khẩu chính của tài khoản Google.
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header"><i class="bi bi-shield-check me-2 text-success"></i>Trạng thái kết nối</div>
-          <div class="card-body small">
-            <div class="d-flex justify-content-between mb-2">
-              <span class="text-muted">Kiểm tra lần cuối:</span>
-              <strong>10:30 - 21/04/2025</strong>
-            </div>
-            <div class="d-flex justify-content-between mb-2">
-              <span class="text-muted">Mã phản hồi:</span>
-              <span class="badge bg-success-subtle text-success border border-success-subtle">220 smtp.gmail.com ready</span>
-            </div>
-            <div class="d-flex justify-content-between mb-2">
-              <span class="text-muted">Độ trễ ping:</span>
-              <span>42 ms</span>
-            </div>
-            <div class="d-flex justify-content-between">
-              <span class="text-muted">SSL Handshake:</span>
-              <span class="text-success fw-bold">TLSv1.3 Hợp lệ</span>
+              <i class="bi bi-exclamation-triangle me-1"></i> <strong>Lưu ý:</strong> Google không cho phép dùng mật khẩu tài khoản chính để gửi qua SMTP. Bắt buộc phải dùng Mật khẩu ứng dụng.
             </div>
           </div>
         </div>
@@ -202,26 +173,24 @@
     </div>
   </main>
 
-  <!-- MODAL TEST SMTP -->
+  <!-- MODAL TEST SMTP THỰC TẾ -->
   <div class="modal fade" id="testSmtpModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
       <div class="modal-content">
         <div class="modal-header bg-light">
-          <h5 class="modal-title fs-6 fw-bold"><i class="bi bi-send-check me-2 text-primary"></i>Kiểm tra kết nối SMTP</h5>
+          <h5 class="modal-title fs-6 fw-bold"><i class="bi bi-send-check me-2 text-primary"></i>Kiểm tra kết nối SMTP thực tế (Giao thức mạng)</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body">
-          <label class="form-label small fw-semibold">Email nhận thử nghiệm</label>
-          <input type="email" id="testSmtpEmail" class="form-control form-control-sm mb-2" placeholder="nhap.email.nhan@gmail.com" value="admin@domain.com">
-          <div class="form-text small mb-3">Hệ thống sẽ thực hiện bắt tay EHLO, xác thực AUTH LOGIN và gửi một email mẫu kiểm tra.</div>
+          <p class="small text-muted mb-2">Hệ thống sẽ thực hiện bắt tay TCP socket, gửi lệnh EHLO, nâng cấp STARTTLS và xác thực tài khoản qua giao thức SMTP thực tế.</p>
 
-          <div id="smtpTerminal" class="p-3 bg-dark text-light rounded font-monospace small d-none" style="max-height: 180px; overflow-y: auto;">
-            <div id="smtpTermContent"></div>
+          <div id="smtpTerminal" class="p-3 bg-dark text-light rounded font-monospace small" style="min-height: 200px; max-height: 350px; overflow-y: auto;">
+            <div id="smtpTermContent" class="text-secondary">&gt; Nhấn nút bên dưới để bắt đầu gửi lệnh kiểm tra...</div>
           </div>
         </div>
         <div class="modal-footer bg-light py-2">
           <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
-          <button type="button" id="btnStartSmtpTest" class="btn btn-primary btn-sm"><i class="bi bi-play-fill me-1"></i>Bắt đầu kiểm tra</button>
+          <button type="button" id="btnStartSmtpTest" class="btn btn-primary btn-sm" onclick="runDirectSmtpTest()"><i class="bi bi-play-fill me-1"></i>Bắt đầu kiểm tra kết nối</button>
         </div>
       </div>
     </div>
@@ -232,58 +201,14 @@
     <div class="container-fluid px-lg-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
       <div><strong>Hệ thống Gmail Marketing</strong> · Phiên bản 2.1.0 &copy; 2025</div>
       <div class="d-flex gap-3 small text-muted">
-        <span><i class="bi bi-hdd-network me-1"></i>Máy chủ: 127.0.0.1:587</span>
-        <span><i class="bi bi-shield-check me-1"></i>SSL/TLS: Hoạt động</span>
+        <span><i class="bi bi-hdd-network me-1"></i>Máy chủ: {{ setting.host if setting else 'smtp.gmail.com' }}:{{ setting.port if setting else 587 }}</span>
+        <span><i class="bi bi-shield-check me-1"></i>STARTTLS / SSL</span>
       </div>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../static/js/sim-logic.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // 1. Lưu cấu hình SMTP
-      const form = document.querySelector('form');
-      if (form) {
-        form.onsubmit = function(e) {
-          e.preventDefault();
-          showToast('Đã lưu cấu hình máy chủ SMTP và tài khoản Gmail thành công!', 'success');
-        };
-      }
-
-      // 2. Chạy test kết nối SMTP giả lập
-      const btnTest = document.getElementById('btnStartSmtpTest');
-      const terminal = document.getElementById('smtpTerminal');
-      const termContent = document.getElementById('smtpTermContent');
-
-      if (btnTest) {
-        btnTest.onclick = function() {
-          const email = document.getElementById('testSmtpEmail').value.trim();
-          terminal.classList.remove('d-none');
-          termContent.innerHTML = '<div>[1/5] Phân giải DNS smtp.gmail.com... <span class="text-success">OK (142.250.186.109)</span></div>';
-          btnTest.disabled = true;
-
-          setTimeout(() => {
-            termContent.innerHTML += '<div>[2/5] Kết nối tới cổng 587... <span class="text-success">Đã kết nối (41ms)</span></div>';
-          }, 500);
-
-          setTimeout(() => {
-            termContent.innerHTML += '<div>[3/5] Khởi động STARTTLS mã hóa... <span class="text-success">TLSv1.3 Hợp lệ</span></div>';
-          }, 1000);
-
-          setTimeout(() => {
-            termContent.innerHTML += '<div>[4/5] Xác thực AUTH LOGIN với Google App Password... <span class="text-success">235 Accepted</span></div>';
-          }, 1500);
-
-          setTimeout(() => {
-            termContent.innerHTML += `<div>[5/5] Gửi thư kiểm tra tới ${email}... <span class="text-success fw-bold">250 2.0.0 OK</span></div>`;
-            termContent.innerHTML += '<div class="text-warning mt-1">==&gt; Toàn bộ quy trình kiểm tra đã hoàn tất thành công!</div>';
-            btnTest.disabled = false;
-            showToast('Kiểm tra kết nối SMTP hoàn toàn thành công!', 'success');
-          }, 2100);
-        };
-      }
-    });
-  </script>
+  <script src="/static/js/layout.js"></script>
+  <script src="/static/js/settings-smtp.js"></script>
 </body>
 </html>

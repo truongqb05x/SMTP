@@ -3,84 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Danh sách chặn (Blacklist) · Gmail Marketing</title>
+  <title>Danh sách chặn (Blacklist) - Hệ thống Gửi Gmail Marketing</title>
+  
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <style>
-    body { background-color: #f4f6f9; color: #212529; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 0.925rem; }
-    .navbar-classic { background-color: #1e293b; border-bottom: 2px solid #0d6efd; min-height: 52px; }
-    .navbar-classic .navbar-brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.3px; color: #ffffff; }
-    .navbar-classic .navbar-nav { align-items: center; gap: 2px; }
-    .navbar-classic .nav-link { font-size: 0.88rem; padding: 0.4rem 0.75rem !important; border-radius: 4px; color: #cbd5e1; white-space: nowrap; display: inline-flex; align-items: center; transition: all 0.15s ease-in-out; }
-    .navbar-classic .nav-link:hover { color: #ffffff; background-color: rgba(255, 255, 255, 0.1); }
-    .navbar-classic .nav-link.active { color: #ffffff !important; background-color: #0d6efd; font-weight: 500; }
-    .card { border: 1px solid #dee2e6; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); background-color: #ffffff; }
-    .card-header { background-color: #f8f9fa; border-bottom: 1px solid #dee2e6; font-weight: 600; font-size: 0.95rem; padding: 0.75rem 1rem; }
-    .table th { background-color: #f1f5f9; color: #475569; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600; border-top: none; }
-    .table td { vertical-align: middle; font-size: 0.88rem; }
-    footer { background-color: #ffffff; border-top: 1px solid #dee2e6; font-size: 0.85rem; color: #6c757d; }
-  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/settings.css">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-  <!-- NAV MENU -->
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-classic py-1 sticky-top">
+  <!-- ================= HEADER ================= -->
+  <header class="navbar navbar-expand-lg border-bottom sticky-top shadow-sm py-2">
     <div class="container-fluid px-lg-4">
-      <a class="navbar-brand d-flex align-items-center me-3 me-xl-4 py-1" href="index.html" title="Gmail Marketing">
-        <i class="bi bi-envelope-paper-fill text-primary fs-4"></i>
+      <a class="navbar-brand me-4" href="/" title="Trang chủ Gmail Marketing">
+        <i class="bi bi-envelope-fill"></i>
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-        <span class="navbar-toggler-icon"></span>
+
+      <button class="navbar-toggler text-white border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <i class="bi bi-list fs-5"></i>
       </button>
+
       <div class="collapse navbar-collapse" id="mainNavbar">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-speedometer2 me-1"></i> Tổng quan</a></li>
-          <li class="nav-item"><a class="nav-link" href="campaigns.html"><i class="bi bi-send me-1"></i> Chiến dịch</a></li>
-          <li class="nav-item"><a class="nav-link" href="contacts.html"><i class="bi bi-people me-1"></i> Người nhận</a></li>
-          <li class="nav-item"><a class="nav-link" href="email-templates.html"><i class="bi bi-file-earmark-text me-1"></i> Mẫu email</a></li>
-          <li class="nav-item"><a class="nav-link" href="logs.html"><i class="bi bi-clock-history me-1"></i> Nhật ký gửi</a></li>
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
+          <li class="nav-item">
+            <a class="nav-link" href="/"><i class="bi bi-speedometer2 me-1"></i>Tổng quan</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/campaigns"><i class="bi bi-send me-1"></i>Chiến dịch gửi mail</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contacts"><i class="bi bi-people me-1"></i>Danh sách người nhận</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/email-templates"><i class="bi bi-file-earmark-code me-1"></i>Mẫu email (Template)</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/logs"><i class="bi bi-clock-history me-1"></i>Nhật ký gửi</a>
+          </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">
-              <i class="bi bi-gear me-1"></i> Cấu hình
+            <a class="nav-link active dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-gear me-1"></i>Cấu hình
             </a>
-            <ul class="dropdown-menu shadow-sm">
-              <li><a class="dropdown-item" href="settings-smtp.html"><i class="bi bi-server me-2"></i>Cài đặt SMTP / Gmail API</a></li>
-              <li><a class="dropdown-item" href="settings-quota.html"><i class="bi bi-speedometer me-2"></i>Giới hạn tốc độ gửi (Throttle)</a></li>
+            <ul class="dropdown-menu shadow">
+              <li><a class="dropdown-item" href="/settings/smtp"><i class="bi bi-hdd-network me-2 text-primary"></i>Cấu hình SMTP</a></li>
+              <li><a class="dropdown-item" href="/settings/quota"><i class="bi bi-speedometer me-2 text-warning"></i>Hạn ngạch gửi thư</a></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item active" href="settings-blacklist.html"><i class="bi bi-shield-slash me-2"></i>Danh sách chặn (Blacklist)</a></li>
+              <li><a class="dropdown-item active" href="/settings/blacklist"><i class="bi bi-shield-x me-2 text-danger"></i>Danh sách chặn (Blacklist)</a></li>
             </ul>
           </li>
         </ul>
-        <div class="d-flex align-items-center py-1">
+
+        <div class="d-flex align-items-center">
           <div class="dropdown">
-            <button class="btn btn-outline-secondary text-light btn-sm rounded-circle d-flex align-items-center justify-content-center p-0" type="button" data-bs-toggle="dropdown" title="Tài khoản: admin@domain.com" style="width: 32px; height: 32px;">
-              <i class="bi bi-person-circle fs-6"></i>
+            <button class="btn btn-outline-light btn-sm dropdown-toggle py-1 px-2" type="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle"></i>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
-              <li class="dropdown-header text-dark fw-bold">admin@domain.com</li>
-              <li><a class="dropdown-item" href="settings-smtp.html"><i class="bi bi-person me-2"></i>Hồ sơ &amp; SMTP</a></li>
-              <li><a class="dropdown-item" href="settings-quota.html"><i class="bi bi-sliders me-2"></i>Cấu hình gửi</a></li>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li><h6 class="dropdown-header">Quản trị viên</h6></li>
+              <li><a class="dropdown-item" href="/settings/smtp"><i class="bi bi-gear me-2"></i>Cài đặt tài khoản</a></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+              <li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
             </ul>
           </div>
         </div>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- SUB-HEADER -->
+  <!-- THANH CÔNG CỤ -->
   <div class="bg-white border-bottom py-2 mb-4">
     <div class="container-fluid px-lg-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <div class="fw-semibold text-secondary">
-        <i class="bi bi-shield-slash me-1"></i> Danh sách chặn (Blacklist &amp; Unsubscribed Emails)
+      <div class="d-flex align-items-center gap-2">
+        <h5 class="mb-0 fs-6 fw-bold text-dark"><i class="bi bi-shield-x me-2 text-danger"></i>Danh sách chặn gửi thư (Blacklist)</h5>
       </div>
-      <div class="d-flex flex-wrap gap-2">
-        <button class="btn btn-outline-secondary btn-sm" onclick="location.reload();">
-          <i class="bi bi-arrow-clockwise me-1"></i> Tải lại
-        </button>
-        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addBlacklistModal">
-          <i class="bi bi-plus-circle me-1"></i> Thêm vào danh sách chặn
+      <div>
+        <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#addBlacklistModal">
+          <i class="bi bi-plus-circle me-1"></i> Thêm địa chỉ chặn
         </button>
       </div>
     </div>
@@ -92,22 +91,16 @@
       <div class="col-md-4">
         <div class="card p-3 border-danger">
           <div class="text-muted small text-uppercase fw-semibold">Tổng số địa chỉ bị chặn</div>
-          <div class="fs-4 fw-bold text-danger my-1">660</div>
+          <div class="fs-4 fw-bold text-danger my-1">{{ total }}</div>
           <div class="small text-muted">Hệ thống luôn tự động loại trừ khi gửi</div>
         </div>
       </div>
-      <div class="col-md-4">
+      <div class="col-md-8">
         <div class="card p-3">
-          <div class="text-muted small text-uppercase fw-semibold">Người nhận bấm Unsubscribe</div>
-          <div class="fs-4 fw-bold text-dark my-1">410</div>
-          <div class="small text-muted">Yêu cầu từ link hủy đăng ký</div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card p-3">
-          <div class="text-muted small text-uppercase fw-semibold">Bị lỗi hỏng (Hard Bounced)</div>
-          <div class="fs-4 fw-bold text-dark my-1">250</div>
-          <div class="small text-muted">Tự động chặn sau 3 lần gửi thất bại</div>
+          <div class="text-muted small text-uppercase fw-semibold">Cơ chế bảo vệ uy tín Email</div>
+          <div class="small text-muted mt-2">
+            Mọi email hoặc tên miền trong danh sách này sẽ bị <strong>từ chối gửi tự động</strong> từ máy chủ SMTP để bảo vệ danh tiếng IP gửi của bạn không bị Google khóa hoặc đưa vào danh sách đen toàn cầu (Spamhaus, Barracuda).
+          </div>
         </div>
       </div>
     </div>
@@ -116,78 +109,52 @@
     <div class="card mb-4">
       <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div class="d-flex gap-2">
-          <input type="text" class="form-control form-control-sm" placeholder="Tìm email hoặc domain..." style="width: 250px;">
-          <select class="form-select form-select-sm" style="width: 150px;">
-            <option value="">Tất cả lý do</option>
-            <option>Hủy nhận tin</option>
-            <option>Hộp thư không tồn tại</option>
-            <option>Thủ công</option>
-          </select>
-          <button class="btn btn-secondary btn-sm"><i class="bi bi-funnel"></i></button>
+          <input type="text" id="blacklistSearchInput" class="form-control form-control-sm" placeholder="Tìm email hoặc domain..." style="width: 250px;">
         </div>
         <div class="small text-muted">
-          <i class="bi bi-info-circle me-1"></i> Các email trong danh sách này sẽ không bao giờ nhận thư từ hệ thống.
+          <i class="bi bi-info-circle me-1"></i> Hỗ trợ chặn chính xác email (user@domain.com) hoặc toàn bộ domain (*@domain.com).
         </div>
       </div>
 
       <div class="card-body p-0">
         <div class="table-responsive">
-          <table class="table table-bordered table-hover mb-0">
+          <table class="table table-bordered table-hover mb-0" id="blacklistTable">
             <thead>
               <tr>
-                <th style="width: 30%;">Địa chỉ Email / Tên miền</th>
-                <th style="width: 25%;">Lý do đưa vào danh sách</th>
+                <th style="width: 32%;">Địa chỉ Email / Tên miền</th>
+                <th style="width: 28%;">Lý do đưa vào danh sách</th>
                 <th style="width: 20%;">Thời gian ghi nhận</th>
-                <th style="width: 15%;">Chiến dịch liên quan</th>
+                <th style="width: 10%;">Nguồn</th>
                 <th style="width: 10%;" class="text-end">Mở khóa</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td><code>vu.f@example.com</code></td>
-                <td><span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">Người dùng bấm Hủy nhận tin</span></td>
-                <td>10:12 - 21/04/2025</td>
-                <td>Khuyến mãi mùa hè</td>
-                <td class="text-end"><button class="btn btn-outline-danger btn-sm py-0 px-2" title="Xóa khỏi danh sách chặn"><i class="bi bi-unlock"></i></button></td>
+              {% for item in items %}
+              <tr id="blacklist-row-{{ item.id }}">
+                <td><code>{{ item.email_or_domain }}</code></td>
+                <td><span class="badge bg-danger-subtle text-danger border border-danger-subtle">{{ item.reason }}</span></td>
+                <td>{{ item.created_at.strftime('%H:%M - %d/%m/%Y') if item.created_at else '' }}</td>
+                <td><span class="badge bg-light text-dark border">{{ item.source }}</span></td>
+                <td class="text-end">
+                  <button class="btn btn-outline-danger btn-sm py-0 px-2" onclick="deleteBlacklistItem({{ item.id }}, '{{ item.email_or_domain }}')" title="Gỡ khỏi danh sách chặn"><i class="bi bi-unlock"></i></button>
+                </td>
               </tr>
+              {% else %}
               <tr>
-                <td><code>hoang.e@example.com</code></td>
-                <td><span class="badge bg-danger-subtle text-danger border border-danger-subtle">Hộp thư đầy (Quota Exceeded)</span></td>
-                <td>10:15 - 21/04/2025</td>
-                <td>Bản tin nội bộ</td>
-                <td class="text-end"><button class="btn btn-outline-danger btn-sm py-0 px-2" title="Xóa khỏi danh sách chặn"><i class="bi bi-unlock"></i></button></td>
+                <td colspan="5" class="text-center text-muted py-4">Chưa có địa chỉ nào trong danh sách chặn.</td>
               </tr>
-              <tr>
-                <td><code>bad-user@fake-domain.xyz</code></td>
-                <td><span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">Địa chỉ không tồn tại (550 User unknown)</span></td>
-                <td>09:40 - 20/04/2025</td>
-                <td>Khuyến mãi mùa hè</td>
-                <td class="text-end"><button class="btn btn-outline-danger btn-sm py-0 px-2" title="Xóa khỏi danh sách chặn"><i class="bi bi-unlock"></i></button></td>
-              </tr>
-              <tr>
-                <td><code>*@disposablemail.org</code></td>
-                <td><span class="badge bg-dark-subtle text-dark border border-dark-subtle">Chặn tên miền email rác (Thủ công)</span></td>
-                <td>14:00 - 15/04/2025</td>
-                <td>Quản trị viên</td>
-                <td class="text-end"><button class="btn btn-outline-danger btn-sm py-0 px-2" title="Xóa khỏi danh sách chặn"><i class="bi bi-unlock"></i></button></td>
-              </tr>
+              {% endfor %}
             </tbody>
           </table>
         </div>
       </div>
       <div class="card-footer bg-white d-flex justify-content-between align-items-center py-2">
-        <div class="small text-muted">Hiển thị 4 / 660 bản ghi</div>
-        <ul class="pagination pagination-sm mb-0">
-          <li class="page-item disabled"><a class="page-link" href="#">&laquo;</a></li>
-          <li class="page-item active"><a class="page-link" href="#">1</a></li>
-          <li class="page-item"><a class="page-link" href="#">2</a></li>
-          <li class="page-item"><a class="page-link" href="#">&raquo;</a></li>
-        </ul>
+        <div class="small text-muted">Hiển thị {{ total }} bản ghi từ cơ sở dữ liệu</div>
       </div>
     </div>
   </main>
 
-  <!-- MODAL THÊM CHẶN THỦ CÔNG -->
+  <!-- MODAL THÊM CHẶN THỰC TẾ -->
   <div class="modal fade" id="addBlacklistModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-content">
@@ -198,21 +165,22 @@
         <div class="modal-body">
           <div class="mb-3">
             <label class="form-label small fw-semibold">Địa chỉ Email hoặc Tên miền cần chặn <span class="text-danger">*</span></label>
-            <input type="text" class="form-control form-control-sm" placeholder="VD: spammer@gmail.com hoặc *@domainrac.com" required>
+            <input type="text" id="blacklistTarget" class="form-control form-control-sm" placeholder="VD: spammer@gmail.com hoặc *@domainrac.com" required>
           </div>
           <div class="mb-3">
             <label class="form-label small fw-semibold">Lý do chặn</label>
-            <select class="form-select form-select-sm">
-              <option>Yêu cầu từ chối nhận thư</option>
-              <option>Địa chỉ spam / lừa đảo</option>
-              <option>Tên miền email dùng một lần (Temporary email)</option>
-              <option>Khác (Ghi chú thủ công)</option>
+            <select id="blacklistReason" class="form-select form-select-sm">
+              <option value="Yêu cầu từ chối nhận thư (Unsubscribe)">Yêu cầu từ chối nhận thư (Unsubscribe)</option>
+              <option value="Hộp thư không tồn tại hoặc lỗi (Bounced)">Hộp thư không tồn tại hoặc lỗi (Bounced)</option>
+              <option value="Địa chỉ spam / lừa đảo">Địa chỉ spam / lừa đảo</option>
+              <option value="Tên miền email dùng một lần (Temporary email)">Tên miền email dùng một lần (Temporary email)</option>
+              <option value="Khác (Ghi chú thủ công)">Khác (Ghi chú thủ công)</option>
             </select>
           </div>
         </div>
         <div class="modal-footer bg-light py-2">
           <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
-          <button type="button" class="btn btn-danger btn-sm"><i class="bi bi-shield-x me-1"></i>Xác nhận chặn</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="submitAddBlacklist()"><i class="bi bi-shield-x me-1"></i>Xác nhận chặn</button>
         </div>
       </div>
     </div>
@@ -230,79 +198,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../static/js/sim-logic.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const searchInput = document.querySelector('input[placeholder*="Tìm email hoặc domain"]');
-      const reasonSelect = document.querySelector('select.form-select-sm');
-      const tableBody = document.querySelector('table tbody');
-
-      // 1. Tìm kiếm và lọc danh sách chặn
-      function filterBlacklist() {
-        const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
-        const reason = reasonSelect ? reasonSelect.value.toLowerCase() : '';
-
-        tableBody.querySelectorAll('tr').forEach(row => {
-          const text = row.innerText.toLowerCase();
-          const matchQuery = !query || text.includes(query);
-          const matchReason = !reason || text.includes(reason);
-          row.style.display = matchQuery && matchReason ? '' : 'none';
-        });
-      }
-
-      if (searchInput) searchInput.oninput = filterBlacklist;
-      if (reasonSelect) reasonSelect.onchange = filterBlacklist;
-
-      // 2. Mở khóa địa chỉ bị chặn
-      function bindUnlockButtons() {
-        tableBody.querySelectorAll('button[title*="Xóa khỏi danh sách"]').forEach(btn => {
-          btn.onclick = function() {
-            const tr = this.closest('tr');
-            const email = tr.querySelector('code').textContent.trim();
-            if (confirm(`Bạn có chắc muốn mở khóa và gỡ địa chỉ "${email}" khỏi danh sách chặn?`)) {
-              tr.remove();
-              showToast(`Đã gỡ chặn địa chỉ <strong>${email}</strong>!`, 'success');
-            }
-          };
-        });
-      }
-      bindUnlockButtons();
-
-      // 3. Thêm vào danh sách chặn
-      const modalEl = document.getElementById('addBlacklistModal');
-      if (modalEl) {
-        const btnConfirm = modalEl.querySelector('.btn-danger');
-        btnConfirm.onclick = function() {
-          const emailInput = modalEl.querySelector('input[required]');
-          const reasonSelect = modalEl.querySelector('select');
-
-          if (!emailInput.value.trim()) {
-            alert('Vui lòng nhập địa chỉ email hoặc tên miền cần chặn!');
-            emailInput.focus();
-            return;
-          }
-
-          const email = emailInput.value.trim();
-          const reason = reasonSelect.value;
-
-          const modal = bootstrap.Modal.getInstance(modalEl);
-          if (modal) modal.hide();
-
-          const tr = document.createElement('tr');
-          tr.className = 'table-light';
-          tr.innerHTML = `
-            <td><code>${email}</code></td>
-            <td><span class="badge bg-danger-subtle text-danger border border-danger-subtle">${reason}</span></td>
-            <td>Vừa xong</td>
-            <td>Thủ công</td>
-            <td class="text-end"><button class="btn btn-outline-danger btn-sm py-0 px-2" title="Xóa khỏi danh sách chặn"><i class="bi bi-unlock"></i></button></td>
-          `;
-          tableBody.insertBefore(tr, tableBody.firstChild);
-          bindUnlockButtons();
-          showToast(`Đã thêm <strong>${email}</strong> vào danh sách chặn!`, 'danger');
-        };
-      }
-    });
-  </script>
+  <script src="/static/js/layout.js"></script>
+  <script src="/static/js/settings-blacklist.js"></script>
 </body>
 </html>

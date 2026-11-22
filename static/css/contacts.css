@@ -1,0 +1,10 @@
+/* Contacts Page CSS */
+.contact-stat-box {
+  padding: 1rem;
+}
+
+.table th.checkbox-col,
+.table td.checkbox-col {
+  width: 40px;
+  text-align: center;
+}

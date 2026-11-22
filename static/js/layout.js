@@ -1,6 +1,5 @@
 /**
- * Gmail Marketing - Giả lập logic xử lý phía giao diện (Client-side Simulation)
- * Hỗ trợ lưu trữ tạm thời qua LocalStorage, mô phỏng kết nối SMTP, thông báo Toast, v.v.
+ * Gmail Marketing - Layout JS dùng chung
  */
 
 // Hàm tạo thông báo Toast Bootstrap
@@ -44,14 +43,28 @@ function showToast(message, type = 'success') {
   }
 }
 
-// Giả lập xuất dữ liệu ra file CSV tải về
-function downloadCSV(filename, csvData) {
-  const blob = new Blob(["\uFEFF" + csvData], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.setAttribute("href", url);
-  link.setAttribute("download", filename);
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+// Xử lý đăng xuất
+function logout() {
+  fetch('/auth/logout', { method: 'POST' })
+    .then(() => {
+      sessionStorage.removeItem('isLoggedIn');
+      sessionStorage.removeItem('currentUser');
+      window.location.href = '/login';
+    })
+    .catch(() => {
+      sessionStorage.removeItem('isLoggedIn');
+      window.location.href = '/login';
+    });
 }
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Gắn sự kiện cho các nút Đăng xuất
+  document.querySelectorAll('a[href*="logout"], .btn-logout, .dropdown-item.text-danger').forEach(el => {
+    if (el.textContent.includes('Đăng xuất')) {
+      el.addEventListener('click', function(e) {
+        e.preventDefault();
+        logout();
+      });
+    }
+  });
+});

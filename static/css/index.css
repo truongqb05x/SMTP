@@ -1,0 +1,18 @@
+/* Dashboard Overview CSS */
+.stat-box {
+  border-left: 4px solid #0d6efd;
+}
+.stat-box.stat-success { border-left-color: #198754; }
+.stat-box.stat-warning { border-left-color: #ffc107; }
+.stat-box.stat-danger  { border-left-color: #dc3545; }
+
+.stat-number {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1e293b;
+}
+
+.table-success-subtle {
+  background-color: #f0fdf4 !important;
+}

@@ -1,0 +1,12 @@
+/* Settings Page CSS */
+.smtp-status-card {
+  background-color: #ffffff;
+}
+
+.terminal-box {
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-family: monospace;
+  font-size: 0.82rem;
+  border-radius: 4px;
+}

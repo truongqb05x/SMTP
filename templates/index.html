@@ -3,172 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hệ thống Gmail Marketing · Bảng điều khiển</title>
-
-  <!-- Bootstrap 5 CSS chuẩn cổ điển -->
+  <title>Tổng quan - Hệ thống Gửi Gmail Marketing</title>
+  
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-  <style>
-    body {
-      background-color: #f4f6f9;
-      color: #212529;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 0.925rem;
-    }
-    .navbar-classic {
-      background-color: #1e293b;
-      border-bottom: 2px solid #0d6efd;
-      min-height: 52px;
-    }
-    .navbar-classic .navbar-brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.3px;
-      white-space: nowrap;
-      color: #ffffff;
-    }
-    .navbar-classic .navbar-nav {
-      align-items: center;
-      gap: 2px;
-    }
-    .navbar-classic .nav-link {
-      font-size: 0.88rem;
-      padding: 0.4rem 0.75rem !important;
-      border-radius: 4px;
-      color: #cbd5e1;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      transition: all 0.15s ease-in-out;
-    }
-    .navbar-classic .nav-link:hover {
-      color: #ffffff;
-      background-color: rgba(255, 255, 255, 0.1);
-    }
-    .navbar-classic .nav-link.active {
-      color: #ffffff !important;
-      background-color: #0d6efd;
-      font-weight: 500;
-    }
-    .card {
-      border: 1px solid #dee2e6;
-      border-radius: 4px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-      background-color: #ffffff;
-    }
-    .card-header {
-      background-color: #f8f9fa;
-      border-bottom: 1px solid #dee2e6;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.75rem 1rem;
-    }
-    .stat-box { border-left: 4px solid #0d6efd; }
-    .stat-box.stat-success { border-left-color: #198754; }
-    .stat-box.stat-warning { border-left-color: #ffc107; }
-    .stat-box.stat-danger  { border-left-color: #dc3545; }
-
-    .stat-number {
-      font-size: 1.75rem;
-      font-weight: 700;
-      line-height: 1.2;
-      color: #1e293b;
-    }
-    .table th {
-      background-color: #f1f5f9;
-      color: #475569;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      font-weight: 600;
-      border-top: none;
-    }
-    .table td {
-      vertical-align: middle;
-      font-size: 0.88rem;
-    }
-    .badge-classic {
-      font-weight: 500;
-      padding: 0.35em 0.65em;
-      border-radius: 3px;
-    }
-    footer {
-      background-color: #ffffff;
-      border-top: 1px solid #dee2e6;
-      font-size: 0.85rem;
-      color: #6c757d;
-    }
-  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/index.css">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-  <!-- ================= NAV MENU CHÍNH ================= -->
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-classic py-1 sticky-top">
+  <!-- ================= HEADER TỐI GIẢN CHUẨN ================= -->
+  <header class="navbar navbar-expand-lg border-bottom sticky-top shadow-sm py-2">
     <div class="container-fluid px-lg-4">
-      <a class="navbar-brand d-flex align-items-center me-3 me-xl-4 py-1" href="index.html" title="Gmail Marketing">
-        <i class="bi bi-envelope-paper-fill text-primary fs-4"></i>
+      <!-- Logo thương hiệu -->
+      <a class="navbar-brand me-4" href="/" title="Trang chủ Gmail Marketing">
+        <i class="bi bi-envelope-fill"></i>
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
+      <!-- Nút toggle cho mobile -->
+      <button class="navbar-toggler text-white border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-5"></i>
       </button>
 
+      <!-- Nội dung Menu điều hướng -->
       <div class="collapse navbar-collapse" id="mainNavbar">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
           <li class="nav-item">
-            <a class="nav-link active" href="index.html"><i class="bi bi-speedometer2 me-1"></i> Tổng quan</a>
+            <a class="nav-link active" href="/"><i class="bi bi-speedometer2 me-1"></i>Tổng quan</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="campaigns.html"><i class="bi bi-send me-1"></i> Chiến dịch</a>
+            <a class="nav-link" href="/campaigns"><i class="bi bi-send me-1"></i>Chiến dịch gửi mail</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="contacts.html"><i class="bi bi-people me-1"></i> Người nhận</a>
+            <a class="nav-link" href="/contacts"><i class="bi bi-people me-1"></i>Danh sách người nhận</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="email-templates.html"><i class="bi bi-file-earmark-text me-1"></i> Mẫu email</a>
+            <a class="nav-link" href="/email-templates"><i class="bi bi-file-earmark-code me-1"></i>Mẫu email (Template)</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="logs.html"><i class="bi bi-clock-history me-1"></i> Nhật ký gửi</a>
+            <a class="nav-link" href="/logs"><i class="bi bi-clock-history me-1"></i>Nhật ký gửi</a>
           </li>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="bi bi-gear me-1"></i> Cấu hình
+              <i class="bi bi-gear me-1"></i>Cấu hình
             </a>
-            <ul class="dropdown-menu shadow-sm">
-              <li><a class="dropdown-item" href="settings-smtp.html"><i class="bi bi-server me-2"></i>Cài đặt SMTP / Gmail API</a></li>
-              <li><a class="dropdown-item" href="settings-quota.html"><i class="bi bi-speedometer me-2"></i>Giới hạn tốc độ gửi (Throttle)</a></li>
+            <ul class="dropdown-menu shadow">
+              <li><a class="dropdown-item" href="/settings/smtp"><i class="bi bi-hdd-network me-2 text-primary"></i>Cấu hình SMTP</a></li>
+              <li><a class="dropdown-item" href="/settings/quota"><i class="bi bi-speedometer me-2 text-warning"></i>Hạn ngạch gửi thư</a></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="settings-blacklist.html"><i class="bi bi-shield-slash me-2"></i>Danh sách chặn (Blacklist)</a></li>
+              <li><a class="dropdown-item" href="/settings/blacklist"><i class="bi bi-shield-x me-2 text-danger"></i>Danh sách chặn (Blacklist)</a></li>
             </ul>
           </li>
         </ul>
 
-        <!-- Menu bên phải: Tài khoản -->
-        <div class="d-flex align-items-center py-1">
+        <!-- Menu User tối giản -->
+        <div class="d-flex align-items-center">
           <div class="dropdown">
-            <button class="btn btn-outline-secondary text-light btn-sm rounded-circle d-flex align-items-center justify-content-center p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Tài khoản: admin@domain.com" style="width: 32px; height: 32px;">
-              <i class="bi bi-person-circle fs-6"></i>
+            <button class="btn btn-outline-light btn-sm dropdown-toggle py-1 px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Tài khoản người dùng">
+              <i class="bi bi-person-circle"></i>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
-              <li class="dropdown-header text-dark fw-bold">admin@domain.com</li>
-              <li><a class="dropdown-item" href="settings-smtp.html"><i class="bi bi-person me-2"></i>Hồ sơ &amp; SMTP</a></li>
-              <li><a class="dropdown-item" href="settings-quota.html"><i class="bi bi-sliders me-2"></i>Cấu hình gửi</a></li>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+              <li><h6 class="dropdown-header">Quản trị viên</h6></li>
+              <li><a class="dropdown-item" href="/settings/smtp"><i class="bi bi-gear me-2"></i>Cài đặt tài khoản</a></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+              <li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
             </ul>
           </div>
         </div>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- ================= SUB-HEADER / THANH THAO TÁC NHANH ================= -->
+  <!-- THANH CÔNG CỤ NHANH -->
   <div class="bg-white border-bottom py-2 mb-4">
     <div class="container-fluid px-lg-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
       <div class="text-muted small">
-        <i class="bi bi-clock me-1"></i> Cập nhật lần cuối: <strong>10:32 - 21/04/2025</strong>
+        <i class="bi bi-clock me-1"></i> Cập nhật dữ liệu từ cơ sở dữ liệu: <strong>{{ active_contacts }} liên hệ khả dụng</strong>
       </div>
       <div class="d-flex flex-wrap gap-2">
         <button class="btn btn-outline-secondary btn-sm" onclick="location.reload();">
@@ -177,9 +88,9 @@
         <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#testMailModal">
           <i class="bi bi-send-check me-1"></i> Gửi thử nghiệm
         </button>
-        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#newCampaignModal">
-          <i class="bi bi-plus-circle me-1"></i> Tạo chiến dịch mới
-        </button>
+        <a href="/campaigns" class="btn btn-primary btn-sm">
+          <i class="bi bi-plus-circle me-1"></i> Quản lý chiến dịch
+        </a>
       </div>
     </div>
   </div>
@@ -192,15 +103,15 @@
         <div class="card stat-box h-100 p-3">
           <div class="d-flex justify-content-between align-items-start">
             <div>
-              <div class="text-muted small text-uppercase fw-semibold">Đã gửi hôm nay</div>
-              <div class="stat-number my-1">2,486</div>
+              <div class="text-muted small text-uppercase fw-semibold">Tổng email đã gửi</div>
+              <div class="stat-number my-1">{{ total_sent }}</div>
             </div>
             <span class="p-2 bg-primary-subtle text-primary rounded">
               <i class="bi bi-envelope-check fs-4"></i>
             </span>
           </div>
           <div class="small text-muted mt-2">
-            <span class="text-success fw-bold"><i class="bi bi-arrow-up-short"></i>12%</span> so với hôm qua
+            Thành công: <strong class="text-success">{{ success_logs }}</strong> · Thất bại: <strong class="text-danger">{{ failed_logs }}</strong>
           </div>
         </div>
       </div>
@@ -209,15 +120,15 @@
         <div class="card stat-box stat-success h-100 p-3">
           <div class="d-flex justify-content-between align-items-start">
             <div>
-              <div class="text-muted small text-uppercase fw-semibold">Tỉ lệ mở (Open Rate)</div>
-              <div class="stat-number my-1">34.8%</div>
+              <div class="text-muted small text-uppercase fw-semibold">Tỉ lệ gửi thành công</div>
+              <div class="stat-number my-1">{{ success_rate }}%</div>
             </div>
             <span class="p-2 bg-success-subtle text-success rounded">
-              <i class="bi bi-envelope-open fs-4"></i>
+              <i class="bi bi-patch-check fs-4"></i>
             </span>
           </div>
           <div class="small text-muted mt-2">
-            <span class="text-success fw-bold"><i class="bi bi-arrow-up-short"></i>2.1%</span> trung bình 7 ngày
+            Dựa trên <strong>{{ total_logs }}</strong> lượt gửi trong nhật ký
           </div>
         </div>
       </div>
@@ -226,15 +137,15 @@
         <div class="card stat-box stat-warning h-100 p-3">
           <div class="d-flex justify-content-between align-items-start">
             <div>
-              <div class="text-muted small text-uppercase fw-semibold">Tỉ lệ click link</div>
-              <div class="stat-number my-1">8.2%</div>
+              <div class="text-muted small text-uppercase fw-semibold">Danh bạ người nhận</div>
+              <div class="stat-number my-1">{{ total_contacts }}</div>
             </div>
             <span class="p-2 bg-warning-subtle text-warning rounded">
-              <i class="bi bi-cursor fs-4"></i>
+              <i class="bi bi-people fs-4"></i>
             </span>
           </div>
           <div class="small text-muted mt-2">
-            <span class="text-danger fw-bold"><i class="bi bi-arrow-down-short"></i>0.4%</span> so với tuần trước
+            Đang hoạt động: <strong class="text-success">{{ active_contacts }}</strong> liên hệ
           </div>
         </div>
       </div>
@@ -243,15 +154,21 @@
         <div class="card stat-box stat-danger h-100 p-3">
           <div class="d-flex justify-content-between align-items-start">
             <div>
-              <div class="text-muted small text-uppercase fw-semibold">Hủy đăng ký / Bounce</div>
-              <div class="stat-number my-1">0.9%</div>
+              <div class="text-muted small text-uppercase fw-semibold">Trạng thái máy chủ SMTP</div>
+              <div class="stat-number my-1 fs-5 mt-2">
+                {% if smtp_ready %}
+                  <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Sẵn sàng gửi</span>
+                {% else %}
+                  <span class="badge bg-warning text-dark"><i class="bi bi-exclamation-circle me-1"></i>Chưa lưu mật khẩu</span>
+                {% endif %}
+              </div>
             </div>
-            <span class="p-2 bg-danger-subtle text-danger rounded">
-              <i class="bi bi-person-x fs-4"></i>
+            <span class="p-2 bg-info-subtle text-info rounded">
+              <i class="bi bi-hdd-network fs-4"></i>
             </span>
           </div>
           <div class="small text-muted mt-2">
-            <span class="text-success fw-bold"><i class="bi bi-arrow-up-short"></i>0.1%</span> trong ngưỡng an toàn (&lt; 2%)
+            Host: <strong>{{ smtp_setting.host if smtp_setting else 'smtp.gmail.com' }}:{{ smtp_setting.port if smtp_setting else '587' }}</strong>
           </div>
         </div>
       </div>
@@ -260,8 +177,8 @@
     <!-- KHỐI 2: TIẾN TRÌNH CÁC CHIẾN DỊCH ĐANG CHẠY -->
     <div class="card mb-4" id="campaigns">
       <div class="card-header d-flex justify-content-between align-items-center">
-        <span><i class="bi bi-hourglass-split me-2 text-primary"></i>Tiến trình chiến dịch đang chạy</span>
-        <a href="campaigns.html" class="btn btn-outline-primary btn-sm py-0 px-2 small">Xem tất cả</a>
+        <span><i class="bi bi-hourglass-split me-2 text-primary"></i>Chiến dịch gần đây</span>
+        <a href="/campaigns" class="btn btn-outline-primary btn-sm py-0 px-2 small">Xem tất cả</a>
       </div>
       <div class="card-body p-0">
         <div class="table-responsive">
@@ -269,97 +186,57 @@
             <thead>
               <tr>
                 <th style="width: 28%;">Tên chiến dịch</th>
-                <th style="width: 18%;">Quy mô &amp; Thời hạn</th>
+                <th style="width: 18%;">Quy mô &amp; Nhóm</th>
                 <th style="width: 32%;">Tiến độ gửi thư</th>
                 <th style="width: 12%;">Trạng thái</th>
                 <th style="width: 10%;" class="text-end">Thao tác</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
+              {% for camp in campaigns %}
+              {% set pct = (camp.sent_count * 100 // camp.total_recipients) if camp.total_recipients > 0 else (100 if camp.status == 'Hoàn thành' else 0) %}
+              {% if pct > 100 %}{% set pct = 100 %}{% endif %}
+              <tr id="camp-row-{{ camp.id }}">
                 <td>
-                  <div class="fw-bold text-dark">Khuyến mãi mùa hè 2025</div>
-                  <div class="text-muted small">Mã: CAMP-2025-SUMMER-01</div>
+                  <div class="fw-bold text-dark">{{ camp.name }}</div>
+                  <div class="text-muted small">Mã: <code>{{ camp.code }}</code> · Nhóm: {{ camp.group_name }}</div>
                 </td>
                 <td>
-                  <div><i class="bi bi-envelope text-secondary me-1"></i><strong>12.500</strong> email</div>
-                  <div class="text-muted small"><i class="bi bi-clock-history me-1"></i>2 ngày còn lại</div>
-                </td>
-                <td>
-                  <div class="d-flex justify-content-between small text-muted mb-1">
-                    <span>Đã gửi: <strong>8.500</strong> / 12.500</span>
-                    <span class="fw-bold text-primary">68%</span>
-                  </div>
-                  <div class="progress" style="height: 8px;">
-                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width: 68%;"></div>
-                  </div>
-                </td>
-                <td>
-                  <span class="badge bg-success badge-classic"><i class="bi bi-play-fill me-1"></i>Đang gửi</span>
-                </td>
-                <td class="text-end">
-                  <div class="btn-group btn-group-sm">
-                    <button class="btn btn-outline-secondary" title="Tạm dừng"><i class="bi bi-pause-fill"></i></button>
-                    <a href="campaigns.html" class="btn btn-outline-secondary" title="Chi tiết"><i class="bi bi-eye"></i></a>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="fw-bold text-dark">Bản tin nội bộ tháng 4</div>
-                  <div class="text-muted small">Mã: CAMP-2025-NEWS-04</div>
-                </td>
-                <td>
-                  <div><i class="bi bi-envelope text-secondary me-1"></i><strong>5.200</strong> email</div>
-                  <div class="text-muted small"><i class="bi bi-clock-history me-1"></i>1 ngày còn lại</div>
+                  <div><i class="bi bi-envelope text-secondary me-1"></i><strong>{{ camp.total_recipients }}</strong> email</div>
+                  <div class="text-muted small"><i class="bi bi-hourglass me-1"></i>Giãn cách: {{ camp.delay_seconds }}s</div>
                 </td>
                 <td>
                   <div class="d-flex justify-content-between small text-muted mb-1">
-                    <span>Đã gửi: <strong>1.664</strong> / 5.200</span>
-                    <span class="fw-bold text-primary">32%</span>
+                    <span>Đã gửi: <strong>{{ camp.sent_count }}</strong> / {{ camp.total_recipients }}</span>
+                    <span class="fw-bold text-primary">{{ pct }}%</span>
                   </div>
                   <div class="progress" style="height: 8px;">
-                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width: 32%;"></div>
+                    <div class="progress-bar {% if camp.status == 'Hoàn thành' %}bg-success{% elif camp.status == 'Tạm dừng' %}bg-warning{% else %}progress-bar-striped progress-bar-animated bg-primary{% endif %}" role="progressbar" style="width: {{ pct }}%;"></div>
                   </div>
                 </td>
                 <td>
-                  <span class="badge bg-success badge-classic"><i class="bi bi-play-fill me-1"></i>Đang gửi</span>
+                  {% if camp.status == 'Đang gửi' %}
+                    <span class="badge bg-success badge-classic status-badge"><i class="bi bi-play-fill me-1"></i>Đang gửi</span>
+                  {% elif camp.status == 'Tạm dừng' %}
+                    <span class="badge bg-warning text-dark badge-classic status-badge"><i class="bi bi-pause-fill me-1"></i>Tạm dừng</span>
+                  {% elif camp.status == 'Hoàn thành' %}
+                    <span class="badge bg-secondary badge-classic status-badge"><i class="bi bi-check-all me-1"></i>Hoàn thành</span>
+                  {% else %}
+                    <span class="badge bg-light text-dark border status-badge">{{ camp.status }}</span>
+                  {% endif %}
                 </td>
                 <td class="text-end">
                   <div class="btn-group btn-group-sm">
-                    <button class="btn btn-outline-secondary" title="Tạm dừng"><i class="bi bi-pause-fill"></i></button>
-                    <a href="campaigns.html" class="btn btn-outline-secondary" title="Chi tiết"><i class="bi bi-eye"></i></a>
+                    <button class="btn btn-outline-secondary" onclick="toggleCampaign({{ camp.id }})" title="Tạm dừng / Tiếp tục"><i class="bi bi-play-pause"></i></button>
+                    <a href="/campaigns" class="btn btn-outline-secondary" title="Chi tiết"><i class="bi bi-eye"></i></a>
                   </div>
                 </td>
               </tr>
+              {% else %}
               <tr>
-                <td>
-                  <div class="fw-bold text-dark">Ưu đãi khách hàng thân thiết</div>
-                  <div class="text-muted small">Mã: CAMP-2025-LOYAL-VIP</div>
-                </td>
-                <td>
-                  <div><i class="bi bi-envelope text-secondary me-1"></i><strong>3.800</strong> email</div>
-                  <div class="text-muted small"><i class="bi bi-check2-circle text-success me-1"></i>Hoàn thành 2 giờ trước</div>
-                </td>
-                <td>
-                  <div class="d-flex justify-content-between small text-muted mb-1">
-                    <span>Đã gửi: <strong>3.800</strong> / 3.800</span>
-                    <span class="fw-bold text-success">100%</span>
-                  </div>
-                  <div class="progress" style="height: 8px;">
-                    <div class="progress-bar bg-success" role="progressbar" style="width: 100%;"></div>
-                  </div>
-                </td>
-                <td>
-                  <span class="badge bg-secondary badge-classic"><i class="bi bi-check-all me-1"></i>Hoàn thành</span>
-                </td>
-                <td class="text-end">
-                  <div class="btn-group btn-group-sm">
-                    <a href="logs.html" class="btn btn-outline-secondary" title="Báo cáo log"><i class="bi bi-file-earmark-bar-graph"></i></a>
-                    <a href="campaigns.html" class="btn btn-outline-secondary" title="Chi tiết"><i class="bi bi-eye"></i></a>
-                  </div>
-                </td>
+                <td colspan="5" class="text-center text-muted py-4">Chưa có chiến dịch nào được tạo.</td>
               </tr>
+              {% endfor %}
             </tbody>
           </table>
         </div>
@@ -369,8 +246,8 @@
     <!-- KHỐI 3: BẢNG HOẠT ĐỘNG GẦN ĐÂY -->
     <div class="card mb-4" id="logs">
       <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <span><i class="bi bi-list-task me-2 text-primary"></i>Hoạt động gửi gần đây (Log chi tiết)</span>
-        <a href="logs.html" class="btn btn-outline-primary btn-sm py-0 px-2 small">Mở trang nhật ký đầy đủ</a>
+        <span><i class="bi bi-list-task me-2 text-primary"></i>Hoạt động gửi gần đây (Nhật ký thực tế từ DB)</span>
+        <a href="/logs" class="btn btn-outline-primary btn-sm py-0 px-2 small">Mở trang nhật ký đầy đủ</a>
       </div>
       <div class="card-body p-0">
         <div class="table-responsive">
@@ -385,139 +262,63 @@
               </tr>
             </thead>
             <tbody>
+              {% for l in recent_logs %}
               <tr>
-                <td><i class="bi bi-clock me-1 text-muted"></i>10:28 - 21/04</td>
-                <td class="fw-medium">Khuyến mãi mùa hè</td>
-                <td><code>nguyen.van.a@example.com</code></td>
-                <td><span class="badge bg-success-subtle text-success border border-success-subtle badge-classic"><i class="bi bi-check-circle me-1"></i>Thành công</span></td>
-                <td class="text-muted">—</td>
+                <td><i class="bi bi-clock me-1 text-muted"></i>{{ l.created_at.strftime('%H:%M:%S - %d/%m') if l.created_at else '' }}</td>
+                <td class="fw-medium">{{ l.campaign_name }}</td>
+                <td><code>{{ l.recipient_email }}</code></td>
+                <td>
+                  {% if l.status == 'success' %}
+                    <span class="badge bg-success-subtle text-success border border-success-subtle badge-classic"><i class="bi bi-check-circle me-1"></i>{{ l.smtp_code }}</span>
+                  {% elif l.status == 'failed' %}
+                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle badge-classic"><i class="bi bi-x-circle me-1"></i>{{ l.smtp_code }}</span>
+                  {% else %}
+                    <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle badge-classic">{{ l.smtp_code }}</span>
+                  {% endif %}
+                </td>
+                <td class="text-muted small">{{ l.notes }}</td>
               </tr>
+              {% else %}
               <tr>
-                <td><i class="bi bi-clock me-1 text-muted"></i>10:25 - 21/04</td>
-                <td class="fw-medium">Bản tin nội bộ</td>
-                <td><code>tran.thi.b@example.com</code></td>
-                <td><span class="badge bg-success-subtle text-success border border-success-subtle badge-classic"><i class="bi bi-check-circle me-1"></i>Thành công</span></td>
-                <td class="text-muted">—</td>
+                <td colspan="5" class="text-center text-muted py-3">Chưa có bản ghi nhật ký gửi nào.</td>
               </tr>
-              <tr>
-                <td><i class="bi bi-clock me-1 text-muted"></i>10:22 - 21/04</td>
-                <td class="fw-medium">Khuyến mãi mùa hè</td>
-                <td><code>le.c@example.com</code></td>
-                <td><span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle badge-classic"><i class="bi bi-hourglass-split me-1"></i>Đang chờ</span></td>
-                <td><span class="badge bg-light text-dark border">Hàng đợi</span></td>
-              </tr>
-              <tr>
-                <td><i class="bi bi-clock me-1 text-muted"></i>10:18 - 21/04</td>
-                <td class="fw-medium">Ưu đãi thân thiết</td>
-                <td><code>pham.d@example.com</code></td>
-                <td><span class="badge bg-success-subtle text-success border border-success-subtle badge-classic"><i class="bi bi-check-circle me-1"></i>Thành công</span></td>
-                <td><span class="badge bg-info-subtle text-info-emphasis border border-info-subtle">Mở email</span></td>
-              </tr>
-              <tr>
-                <td><i class="bi bi-clock me-1 text-muted"></i>10:15 - 21/04</td>
-                <td class="fw-medium">Bản tin nội bộ</td>
-                <td><code>hoang.e@example.com</code></td>
-                <td><span class="badge bg-danger-subtle text-danger border border-danger-subtle badge-classic"><i class="bi bi-x-circle me-1"></i>Thất bại</span></td>
-                <td class="text-danger small"><i class="bi bi-exclamation-triangle me-1"></i>Hộp thư đầy</td>
-              </tr>
-              <tr>
-                <td><i class="bi bi-clock me-1 text-muted"></i>10:12 - 21/04</td>
-                <td class="fw-medium">Khuyến mãi mùa hè</td>
-                <td><code>vu.f@example.com</code></td>
-                <td><span class="badge bg-success-subtle text-success border border-success-subtle badge-classic"><i class="bi bi-check-circle me-1"></i>Thành công</span></td>
-                <td><span class="badge bg-primary-subtle text-primary border border-primary-subtle">Click link</span></td>
-              </tr>
+              {% endfor %}
             </tbody>
           </table>
         </div>
       </div>
       <div class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center py-2">
-        <div class="small text-muted">Hiển thị 6 dòng mẫu mới nhất</div>
-        <a href="logs.html" class="btn btn-outline-secondary btn-sm">Xem toàn bộ lịch sử gửi &raquo;</a>
+        <div class="small text-muted">Hiển thị các bản ghi gửi email mới nhất</div>
+        <a href="/logs" class="btn btn-outline-secondary btn-sm">Xem toàn bộ lịch sử gửi &raquo;</a>
       </div>
     </div>
   </main>
 
-  <!-- MODAL TẠO CHIẾN DỊCH MỚI -->
-  <div class="modal fade" id="newCampaignModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header bg-light">
-          <h5 class="modal-title fs-6 fw-bold"><i class="bi bi-plus-circle me-2 text-primary"></i>Tạo chiến dịch gửi mail mới</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
-        </div>
-        <div class="modal-body">
-          <form>
-            <div class="row g-3">
-              <div class="col-md-8">
-                <label class="form-label small fw-semibold">Tên chiến dịch <span class="text-danger">*</span></label>
-                <input type="text" class="form-control form-control-sm" placeholder="VD: Khuyến mãi Black Friday 2025" required>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label small fw-semibold">Nhóm danh bạ</label>
-                <select class="form-select form-select-sm">
-                  <option selected>Khách hàng thân thiết (3,800)</option>
-                  <option>Toàn bộ khách hàng (12,500)</option>
-                  <option>Nhân sự nội bộ (250)</option>
-                </select>
-              </div>
-              <div class="col-12">
-                <label class="form-label small fw-semibold">Tiêu đề email (Subject) <span class="text-danger">*</span></label>
-                <input type="text" class="form-control form-control-sm" placeholder="[Ưu đãi] Nhận ngay mã giảm giá 30%..." required>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label small fw-semibold">Tên người gửi hiển thị</label>
-                <input type="text" class="form-control form-control-sm" value="Bộ phận Chăm sóc Khách hàng">
-              </div>
-              <div class="col-md-6">
-                <label class="form-label small fw-semibold">Email gửi (Từ tài khoản)</label>
-                <input type="email" class="form-control form-control-sm" value="marketing@domain.com" readonly>
-              </div>
-              <div class="col-12">
-                <label class="form-label small fw-semibold">Nội dung email (HTML / Văn bản)</label>
-                <textarea class="form-control font-monospace" rows="5" placeholder="Nhập mã HTML mẫu hoặc văn bản gửi mail..."></textarea>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label small fw-semibold">Thời gian bắt đầu gửi</label>
-                <input type="datetime-local" class="form-control form-control-sm">
-              </div>
-              <div class="col-md-6">
-                <label class="form-label small fw-semibold">Giãn cách giữa 2 email (giây)</label>
-                <input type="number" class="form-control form-control-sm" value="5" min="1" max="60">
-              </div>
-            </div>
-          </form>
-        </div>
-        <div class="modal-footer bg-light py-2">
-          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Hủy</button>
-          <button type="button" class="btn btn-outline-primary btn-sm"><i class="bi bi-save me-1"></i>Lưu nháp</button>
-          <button type="button" class="btn btn-primary btn-sm"><i class="bi bi-send me-1"></i>Khởi chạy chiến dịch</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL GỬI THỬ NGHIỆM -->
+  <!-- MODAL GỬI THỬ NGHIỆM THỰC TẾ -->
   <div class="modal fade" id="testMailModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header bg-light">
-          <h5 class="modal-title fs-6 fw-bold"><i class="bi bi-send-check me-2 text-primary"></i>Gửi email kiểm tra kết nối (Test Mail)</h5>
+          <h5 class="modal-title fs-6 fw-bold"><i class="bi bi-send-check me-2 text-primary"></i>Gửi email kiểm tra thực tế (SMTP Test)</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
         </div>
         <div class="modal-body">
           <div class="mb-3">
-            <label class="form-label small fw-semibold">Email nhận thử nghiệm</label>
-            <input type="email" id="testEmailInput" class="form-control form-control-sm" placeholder="nhap.email.nhan@gmail.com" value="admin@domain.com" required>
-            <div class="form-text small">Hệ thống sẽ gửi bức thư mẫu qua kết nối SMTP hiện tại để kiểm tra khả năng vào Inbox.</div>
+            <label class="form-label small fw-semibold">Email nhận thử nghiệm <span class="text-danger">*</span></label>
+            <input type="email" id="testEmailInput" class="form-control form-control-sm" placeholder="nhap.email.nhan@gmail.com" required>
+            <div class="form-text small">Hệ thống sẽ thực hiện gửi 1 email thực tế qua tài khoản SMTP Gmail đã thiết lập.</div>
           </div>
           <div class="mb-3">
-            <label class="form-label small fw-semibold">Tiêu đề kiểm tra</label>
-            <input type="text" id="testSubjectInput" class="form-control form-control-sm" value="[Kiểm tra hệ thống] Thư gửi thử từ Gmail Marketing">
+            <label class="form-label small fw-semibold">Tiêu đề email</label>
+            <input type="text" id="testSubjectInput" class="form-control form-control-sm" value="[Kiểm tra SMTP] Thư gửi thử từ Hệ thống Gmail Marketing">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Nội dung thư kiểm tra</label>
+            <textarea id="testContentInput" class="form-control form-control-sm" rows="3">Xin chào, đây là thư kiểm tra kết nối SMTP thực tế gửi từ Hệ thống Gmail Marketing.</textarea>
           </div>
           <div id="testMailStatus" class="alert alert-secondary small d-none py-2 mb-0">
             <span class="spinner-border spinner-border-sm me-2 text-primary" role="status"></span>
-            <span id="testMailStatusText">Đang bắt tay máy chủ smtp.gmail.com:587...</span>
+            <span id="testMailStatusText">Đang gửi email qua máy chủ SMTP...</span>
           </div>
         </div>
         <div class="modal-footer bg-light py-2">
@@ -533,156 +334,14 @@
     <div class="container-fluid px-lg-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
       <div><strong>Hệ thống Gmail Marketing</strong> · Phiên bản 2.1.0 &copy; 2025</div>
       <div class="d-flex gap-3 small text-muted">
-        <span><i class="bi bi-hdd-network me-1"></i>Máy chủ: 127.0.0.1:587</span>
-        <span><i class="bi bi-shield-check me-1"></i>SSL/TLS: Hoạt động</span>
+        <span><i class="bi bi-hdd-network me-1"></i>Máy chủ: {{ smtp_setting.host if smtp_setting else 'smtp.gmail.com' }}:{{ smtp_setting.port if smtp_setting else '587' }}</span>
+        <span><i class="bi bi-shield-check me-1"></i>STARTTLS / SSL</span>
       </div>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../static/js/sim-logic.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // 1. Giả lập gửi email thử nghiệm
-      const btnSendTestMail = document.getElementById('btnSendTestMail');
-      if (btnSendTestMail) {
-        btnSendTestMail.addEventListener('click', function() {
-          const email = document.getElementById('testEmailInput').value.trim();
-          if (!email) {
-            alert('Vui lòng nhập email nhận thử nghiệm!');
-            return;
-          }
-          const statusBox = document.getElementById('testMailStatus');
-          const statusText = document.getElementById('testMailStatusText');
-          statusBox.className = 'alert alert-info small py-2 mb-0';
-          statusBox.classList.remove('d-none');
-          btnSendTestMail.disabled = true;
-
-          statusText.textContent = 'Đang kết nối TLS với smtp.gmail.com:587...';
-          setTimeout(() => {
-            statusText.textContent = 'Xác thực Google App Password thành công...';
-          }, 600);
-
-          setTimeout(() => {
-            statusText.textContent = 'Đang truyền dữ liệu email kiểm tra...';
-          }, 1100);
-
-          setTimeout(() => {
-            btnSendTestMail.disabled = false;
-            statusBox.classList.add('d-none');
-            const modalEl = document.getElementById('testMailModal');
-            const modal = bootstrap.Modal.getInstance(modalEl);
-            if (modal) modal.hide();
-
-            showToast(`Thành công! Đã gửi thư kiểm tra tới <strong>${email}</strong>.<br><small>Mã phản hồi: 250 2.0.0 OK</small>`, 'success');
-
-            // Thêm log vào bảng hoạt động
-            const logTbody = document.querySelector('#logs tbody');
-            if (logTbody) {
-              const now = new Date();
-              const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} - Hôm nay`;
-              const tr = document.createElement('tr');
-              tr.className = 'table-success-subtle';
-              tr.innerHTML = `
-                <td><i class="bi bi-clock me-1 text-muted"></i>${timeStr}</td>
-                <td class="fw-medium">Gửi thử nghiệm (Test)</td>
-                <td><code>${email}</code></td>
-                <td><span class="badge bg-success-subtle text-success border border-success-subtle badge-classic"><i class="bi bi-check-circle me-1"></i>Thành công</span></td>
-                <td><span class="badge bg-light text-dark border">SMTP Test</span></td>
-              `;
-              logTbody.insertBefore(tr, logTbody.firstChild);
-            }
-          }, 1800);
-        });
-      }
-
-      // 2. Giả lập tạo chiến dịch mới
-      const campaignModalEl = document.getElementById('newCampaignModal');
-      if (campaignModalEl) {
-        const btnStartCampaign = campaignModalEl.querySelector('.btn-primary');
-        if (btnStartCampaign) {
-          btnStartCampaign.addEventListener('click', function() {
-            const form = campaignModalEl.querySelector('form');
-            const nameInput = form.querySelector('input[type="text"]');
-            if (!nameInput.value.trim()) {
-              alert('Vui lòng nhập tên chiến dịch!');
-              nameInput.focus();
-              return;
-            }
-
-            const campName = nameInput.value.trim();
-            const modal = bootstrap.Modal.getInstance(campaignModalEl);
-            if (modal) modal.hide();
-
-            showToast(`Chiến dịch "<strong>${campName}</strong>" đã được khởi tạo và kích hoạt gửi!`, 'success');
-
-            // Thêm chiến dịch vào bảng
-            const campTbody = document.querySelector('#campaigns tbody');
-            if (campTbody) {
-              const tr = document.createElement('tr');
-              tr.className = 'table-light';
-              tr.innerHTML = `
-                <td>
-                  <div class="fw-bold text-dark">${campName}</div>
-                  <div class="text-muted small">Mã: CAMP-${Date.now().toString().slice(-6)} · Vừa tạo</div>
-                </td>
-                <td>
-                  <div><i class="bi bi-envelope text-secondary me-1"></i><strong>3.800</strong> email</div>
-                  <div class="text-muted small"><i class="bi bi-clock-history me-1"></i>Mới khởi chạy</div>
-                </td>
-                <td>
-                  <div class="d-flex justify-content-between small text-muted mb-1">
-                    <span>Đã gửi: <strong>1</strong> / 3.800</span>
-                    <span class="fw-bold text-primary">1%</span>
-                  </div>
-                  <div class="progress" style="height: 8px;">
-                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width: 1%;"></div>
-                  </div>
-                </td>
-                <td><span class="badge bg-success badge-classic"><i class="bi bi-play-fill me-1"></i>Đang gửi</span></td>
-                <td class="text-end">
-                  <div class="btn-group btn-group-sm">
-                    <button class="btn btn-outline-secondary btn-pause" title="Tạm dừng"><i class="bi bi-pause-fill"></i></button>
-                    <a href="campaigns.html" class="btn btn-outline-secondary" title="Chi tiết"><i class="bi bi-eye"></i></a>
-                  </div>
-                </td>
-              `;
-              campTbody.insertBefore(tr, campTbody.firstChild);
-              attachPauseEvents();
-            }
-          });
-        }
-      }
-
-      // 3. Giả lập tạm dừng / tiếp tục chiến dịch
-      function attachPauseEvents() {
-        document.querySelectorAll('.btn-pause').forEach(btn => {
-          btn.onclick = function() {
-            const tr = this.closest('tr');
-            const badge = tr.querySelector('.badge');
-            const icon = this.querySelector('i');
-            const progressBar = tr.querySelector('.progress-bar');
-
-            if (badge.classList.contains('bg-success')) {
-              badge.className = 'badge bg-warning text-dark badge-classic';
-              badge.innerHTML = '<i class="bi bi-pause-fill me-1"></i>Tạm dừng';
-              this.title = 'Tiếp tục';
-              icon.className = 'bi bi-play-fill';
-              if (progressBar) progressBar.classList.remove('progress-bar-animated');
-              showToast('Đã tạm dừng tiến trình gửi của chiến dịch.', 'warning');
-            } else {
-              badge.className = 'badge bg-success badge-classic';
-              badge.innerHTML = '<i class="bi bi-play-fill me-1"></i>Đang gửi';
-              this.title = 'Tạm dừng';
-              icon.className = 'bi bi-pause-fill';
-              if (progressBar) progressBar.classList.add('progress-bar-animated');
-              showToast('Đã tiếp tục tiến trình gửi email!', 'success');
-            }
-          };
-        });
-      }
-      attachPauseEvents();
-    });
-  </script>
+  <script src="/static/js/layout.js"></script>
+  <script src="/static/js/index.js"></script>
 </body>
 </html>
