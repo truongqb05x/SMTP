@@ -6,12 +6,12 @@
 async function submitAddContact() {
   const fullnameInput = document.getElementById('contactFullname');
   const emailInput = document.getElementById('contactEmail');
-  const groupInput = document.getElementById('contactGroup');
+  const groupSelect = document.getElementById('contactGroup');
   const phoneInput = document.getElementById('contactPhone');
 
   const fullname = fullnameInput ? fullnameInput.value.trim() : '';
   const email = emailInput ? emailInput.value.trim() : '';
-  const group_name = groupInput ? groupInput.value.trim() : 'Toàn bộ khách hàng';
+  const group_name = groupSelect ? groupSelect.value : 'Toàn bộ khách hàng';
   const phone = phoneInput ? phoneInput.value.trim() : '';
 
   if (!email) {
@@ -46,11 +46,11 @@ async function submitAddContact() {
 // 2. Nhập danh bạ (Import)
 async function submitImportContacts() {
   const rawTextInput = document.getElementById('importRawText');
-  const groupInput = document.getElementById('importGroup');
+  const groupSelect = document.getElementById('importGroup');
   const btnStart = document.getElementById('btnStartImport');
 
   const raw_contacts = rawTextInput ? rawTextInput.value.trim() : '';
-  const group_name = groupInput ? groupInput.value.trim() : 'Toàn bộ khách hàng';
+  const group_name = groupSelect ? groupSelect.value : 'Toàn bộ khách hàng';
 
   if (!raw_contacts) {
     alert('Vui lòng dán danh sách email cần nhập!');
@@ -149,7 +149,128 @@ async function deleteSelectedContacts() {
   }
 }
 
-// 5. Quản lý chọn checkbox và lọc tìm kiếm
+// ================= 5. QUẢN LÝ NHÓM DANH BẠ =================
+
+// Thêm nhóm mới
+async function submitAddGroup() {
+  const nameInput = document.getElementById('newGroupName');
+  const descInput = document.getElementById('newGroupDesc');
+
+  const name = nameInput ? nameInput.value.trim() : '';
+  const description = descInput ? descInput.value.trim() : '';
+
+  if (!name) {
+    alert('Vui lòng nhập tên nhóm danh bạ mới!');
+    if (nameInput) nameInput.focus();
+    return;
+  }
+
+  try {
+    const res = await fetch('/contacts/groups/add', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, description })
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      showToast(data.message, 'success');
+      setTimeout(() => location.reload(), 600);
+    } else {
+      alert(data.message || 'Lỗi khi thêm nhóm');
+    }
+  } catch (err) {
+    alert('Lỗi kết nối máy chủ: ' + err.message);
+  }
+}
+
+// Bắt đầu chỉnh sửa tên nhóm (Inline Edit)
+function startEditGroup(id) {
+  const row = document.getElementById(`group-row-${id}`);
+  if (!row) return;
+
+  row.querySelector('.group-name-text').classList.add('d-none');
+  row.querySelector('.group-name-input').classList.remove('d-none');
+  row.querySelector('.group-desc-text').classList.add('d-none');
+  row.querySelector('.group-desc-input').classList.remove('d-none');
+
+  row.querySelector('.btn-edit-group').classList.add('d-none');
+  row.querySelector('.btn-save-group').classList.remove('d-none');
+  row.querySelector('.btn-cancel-group').classList.remove('d-none');
+}
+
+// Hủy chỉnh sửa tên nhóm
+function cancelEditGroup(id, originalName, originalDesc) {
+  const row = document.getElementById(`group-row-${id}`);
+  if (!row) return;
+
+  row.querySelector('.group-name-input').value = originalName;
+  row.querySelector('.group-desc-input').value = originalDesc;
+
+  row.querySelector('.group-name-text').classList.remove('d-none');
+  row.querySelector('.group-name-input').classList.add('d-none');
+  row.querySelector('.group-desc-text').classList.remove('d-none');
+  row.querySelector('.group-desc-input').classList.add('d-none');
+
+  row.querySelector('.btn-edit-group').classList.remove('d-none');
+  row.querySelector('.btn-save-group').classList.add('d-none');
+  row.querySelector('.btn-cancel-group').classList.add('d-none');
+}
+
+// Lưu chỉnh sửa tên nhóm
+async function saveEditGroup(id) {
+  const row = document.getElementById(`group-row-${id}`);
+  if (!row) return;
+
+  const name = row.querySelector('.group-name-input').value.trim();
+  const description = row.querySelector('.group-desc-input').value.trim();
+
+  if (!name) {
+    alert('Tên nhóm không được để trống!');
+    return;
+  }
+
+  try {
+    const res = await fetch(`/contacts/groups/${id}/update`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, description })
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      showToast(data.message, 'success');
+      setTimeout(() => location.reload(), 600);
+    } else {
+      alert(data.message || 'Lỗi khi cập nhật nhóm');
+    }
+  } catch (err) {
+    alert('Lỗi kết nối máy chủ: ' + err.message);
+  }
+}
+
+// Xóa nhóm danh bạ
+async function deleteGroup(id, name) {
+  if (!confirm(`Bạn có chắc chắn muốn xóa nhóm "${name}"?\nToàn bộ người nhận thuộc nhóm này sẽ tự động chuyển về nhóm "Toàn bộ khách hàng".`)) {
+    return;
+  }
+
+  try {
+    const res = await fetch(`/contacts/groups/${id}/delete`, { method: 'POST' });
+    const data = await res.json();
+
+    if (data.success) {
+      showToast(data.message, 'danger');
+      setTimeout(() => location.reload(), 600);
+    } else {
+      alert(data.message || 'Lỗi khi xóa nhóm');
+    }
+  } catch (err) {
+    alert('Lỗi kết nối máy chủ: ' + err.message);
+  }
+}
+
+// ================= 6. Quản lý chọn checkbox và lọc tìm kiếm =================
 document.addEventListener('DOMContentLoaded', function() {
   const selectAll = document.getElementById('selectAllCheckbox');
   const batchBtn = document.getElementById('btnBatchDelete');

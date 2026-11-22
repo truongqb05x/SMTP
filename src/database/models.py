@@ -43,6 +43,13 @@ class Contact(db.Model):
     status = db.Column(db.String(30), default='active') # active, unsubscribed, bounced
     created_at = db.Column(db.DateTime, default=datetime.datetime.utcnow)
 
+class ContactGroup(db.Model):
+    __tablename__ = 'contact_groups'
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), unique=True, nullable=False)
+    description = db.Column(db.String(255), nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.datetime.utcnow)
+
 class EmailTemplate(db.Model):
     __tablename__ = 'email_templates'
     id = db.Column(db.Integer, primary_key=True)

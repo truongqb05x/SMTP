@@ -12,7 +12,7 @@ def init_db(app):
         db.create_all()
 
         from .models import (
-            User, Campaign, Contact, EmailTemplate,
+            User, Campaign, Contact, ContactGroup, EmailTemplate,
             SendLog, SmtpSetting, QuotaSetting, Blacklist
         )
 
@@ -149,5 +149,14 @@ def init_db(app):
                 Blacklist(email_or_domain='*@disposablemail.org', reason='Chặn tên miền email rác (Thủ công)', source='Quản trị viên'),
             ]
             db.session.add_all(bls)
+
+        # 9. Khởi tạo nhóm danh bạ mặc định
+        if not ContactGroup.query.first():
+            groups = [
+                ContactGroup(name='Toàn bộ khách hàng', description='Tất cả người nhận trong hệ thống'),
+                ContactGroup(name='Khách hàng thân thiết', description='Khách hàng VIP thường xuyên tương tác'),
+                ContactGroup(name='Nhân sự nội bộ', description='Danh sách nhân viên công ty')
+            ]
+            db.session.add_all(groups)
 
         db.session.commit()

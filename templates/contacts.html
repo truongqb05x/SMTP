@@ -81,6 +81,9 @@
         <button id="btnBatchDelete" class="btn btn-outline-danger btn-sm d-none" onclick="deleteSelectedContacts()">
           <i class="bi bi-trash me-1"></i> Xóa đã chọn (<span id="selectedCount">0</span>)
         </button>
+        <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#manageGroupsModal">
+          <i class="bi bi-folder2 me-1"></i> Quản lý nhóm
+        </button>
         <button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#importModal">
           <i class="bi bi-file-earmark-excel me-1"></i> Nhập danh bạ (Import)
         </button>
@@ -128,10 +131,10 @@
     <!-- Danh sách người nhận -->
     <div class="card mb-4">
       <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <div class="d-flex flex-wrap gap-2 align-items-center">
+        <div class="d-flex flex-wrap gap-2 align-items-center" id="groupFilterButtons">
           <button class="btn btn-sm btn-primary filter-group-btn" data-group="">Tất cả ({{ total }})</button>
-          {% for g in group_list %}
-          <button class="btn btn-sm btn-outline-secondary filter-group-btn" data-group="{{ g }}">{{ g }}</button>
+          {% for g in groups %}
+          <button class="btn btn-sm btn-outline-secondary filter-group-btn" data-group="{{ g.name }}">{{ g.name }} ({{ g.count }})</button>
           {% endfor %}
         </div>
         <div class="d-flex gap-2">
@@ -159,7 +162,7 @@
                 <td class="text-center"><input type="checkbox" class="form-check-input contact-select" value="{{ c.id }}"></td>
                 <td class="fw-medium">{{ c.fullname or '—' }}</td>
                 <td><code>{{ c.email }}</code></td>
-                <td><span class="badge bg-light text-dark border">{{ c.group_name }}</span></td>
+                <td><span class="badge bg-light text-dark border contact-group-badge">{{ c.group_name }}</span></td>
                 <td>{{ c.created_at.strftime('%d/%m/%Y') if c.created_at else '' }}</td>
                 <td>
                   {% if c.status == 'active' %}
@@ -189,6 +192,82 @@
     </div>
   </main>
 
+  <!-- MODAL QUẢN LÝ NHÓM DANH BẠ -->
+  <div class="modal fade" id="manageGroupsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title fs-6 fw-bold"><i class="bi bi-folder2 me-2 text-primary"></i>Quản lý Nhóm Danh Bạ</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Form thêm nhóm mới -->
+          <div class="card p-3 mb-3 bg-light border">
+            <h6 class="fw-bold mb-2 small text-uppercase text-secondary"><i class="bi bi-plus-circle me-1 text-primary"></i>Thêm nhóm mới</h6>
+            <div class="row g-2">
+              <div class="col-md-5">
+                <input type="text" id="newGroupName" class="form-control form-control-sm" placeholder="Tên nhóm mới (VD: Khách hàng Hà Nội)..." required>
+              </div>
+              <div class="col-md-5">
+                <input type="text" id="newGroupDesc" class="form-control form-control-sm" placeholder="Mô tả nhóm (tùy chọn)...">
+              </div>
+              <div class="col-md-2">
+                <button type="button" class="btn btn-primary btn-sm w-100" onclick="submitAddGroup()"><i class="bi bi-plus-lg me-1"></i>Thêm</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bảng danh sách các nhóm hiện có -->
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle mb-0" id="groupsTable">
+              <thead class="table-light">
+                <tr>
+                  <th style="width: 38%;">Tên nhóm</th>
+                  <th style="width: 32%;">Mô tả</th>
+                  <th style="width: 15%;" class="text-center">Số liên hệ</th>
+                  <th style="width: 15%;" class="text-end">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for g in groups %}
+                <tr id="group-row-{{ g.id }}">
+                  <td>
+                    <span class="group-name-text fw-semibold text-dark">{{ g.name }}</span>
+                    <input type="text" class="form-control form-control-sm group-name-input d-none" value="{{ g.name }}">
+                  </td>
+                  <td>
+                    <span class="group-desc-text text-muted small">{{ g.description or '—' }}</span>
+                    <input type="text" class="form-control form-control-sm group-desc-input d-none" value="{{ g.description or '' }}">
+                  </td>
+                  <td class="text-center">
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle">{{ g.count }}</span>
+                  </td>
+                  <td class="text-end">
+                    <div class="btn-group btn-group-sm">
+                      <button class="btn btn-outline-secondary btn-edit-group" onclick="startEditGroup({{ g.id }})" title="Đổi tên nhóm"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-outline-success btn-save-group d-none" onclick="saveEditGroup({{ g.id }})" title="Lưu thay đổi"><i class="bi bi-check-lg"></i></button>
+                      <button class="btn btn-outline-secondary btn-cancel-group d-none" onclick="cancelEditGroup({{ g.id }}, '{{ g.name }}', '{{ g.description or '' }}')" title="Hủy"><i class="bi bi-x-lg"></i></button>
+                      {% if g.name != 'Toàn bộ khách hàng' %}
+                      <button class="btn btn-outline-danger" onclick="deleteGroup({{ g.id }}, '{{ g.name }}')" title="Xóa nhóm"><i class="bi bi-trash"></i></button>
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <div class="form-text small mt-2">
+            <i class="bi bi-info-circle me-1"></i> Khi đổi tên nhóm, toàn bộ liên hệ và chiến dịch thuộc nhóm đó sẽ tự động được cập nhật. Khi xóa một nhóm, các liên hệ sẽ tự động được chuyển về nhóm "Toàn bộ khách hàng".
+          </div>
+        </div>
+        <div class="modal-footer bg-light py-2">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL THÊM LIÊN HỆ THỰC TẾ -->
   <div class="modal fade" id="addContactModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
@@ -209,12 +288,11 @@
             </div>
             <div class="mb-3">
               <label class="form-label small fw-semibold">Phân loại nhóm</label>
-              <input type="text" id="contactGroup" class="form-control form-control-sm" list="groupSuggestions" placeholder="Toàn bộ khách hàng" value="Toàn bộ khách hàng">
-              <datalist id="groupSuggestions">
-                {% for g in group_list %}
-                <option value="{{ g }}">
+              <select id="contactGroup" class="form-select form-select-sm">
+                {% for g in groups %}
+                <option value="{{ g.name }}">{{ g.name }}</option>
                 {% endfor %}
-              </datalist>
+              </select>
             </div>
             <div class="mb-3">
               <label class="form-label small fw-semibold">Số điện thoại (tùy chọn)</label>
@@ -241,7 +319,11 @@
         <div class="modal-body">
           <div class="mb-3">
             <label class="form-label small fw-semibold">Gán vào nhóm danh bạ</label>
-            <input type="text" id="importGroup" class="form-control form-control-sm" placeholder="Toàn bộ khách hàng" value="Toàn bộ khách hàng">
+            <select id="importGroup" class="form-select form-select-sm">
+              {% for g in groups %}
+              <option value="{{ g.name }}">{{ g.name }}</option>
+              {% endfor %}
+            </select>
           </div>
           <div class="mb-3">
             <label class="form-label small fw-semibold">Dán danh sách email cần nhập (Mỗi dòng một email hoặc email,họ tên)</label>
