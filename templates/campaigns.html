@@ -209,8 +209,8 @@
               <div class="col-md-4">
                 <label class="form-label small fw-semibold">Nhóm danh bạ</label>
                 <select id="campGroup" class="form-select form-select-sm">
-                  {% for g in group_list %}
-                  <option value="{{ g }}">{{ g }}</option>
+                  {% for g in groups %}
+                  <option value="{{ g.name }}">{{ g.name }} ({{ g.count }} người nhận)</option>
                   {% endfor %}
                 </select>
               </div>

@@ -3,7 +3,7 @@ import datetime
 from flask import Blueprint, render_template, request, jsonify, current_app
 from .auth import login_required
 from ..database import db
-from ..database.models import Campaign, Contact, EmailTemplate
+from ..database.models import Campaign, Contact, ContactGroup, EmailTemplate
 from ..services.mail_service import start_campaign_thread, stop_campaign_thread
 
 campaigns_bp = Blueprint('campaigns', __name__)
@@ -15,11 +15,28 @@ def list_campaigns():
     campaigns = Campaign.query.order_by(Campaign.id.desc()).all()
     templates = EmailTemplate.query.all()
     
-    # Lấy danh sách nhóm khách hàng duy nhất
-    groups = db.session.query(Contact.group_name).distinct().all()
-    group_list = [g[0] for g in groups if g[0]]
-    if 'Toàn bộ khách hàng' not in group_list:
-        group_list.insert(0, 'Toàn bộ khách hàng')
+    # Lấy danh sách nhóm danh bạ chuẩn từ bảng ContactGroup trong CSDL
+    group_objs = ContactGroup.query.order_by(ContactGroup.id.asc()).all()
+    if not group_objs:
+        default_groups = [
+            ContactGroup(name='Toàn bộ khách hàng', description='Tất cả người nhận trong hệ thống'),
+            ContactGroup(name='Khách hàng thân thiết', description='Khách hàng VIP thường xuyên tương tác'),
+            ContactGroup(name='Nhân sự nội bộ', description='Danh sách nhân viên công ty')
+        ]
+        db.session.add_all(default_groups)
+        db.session.commit()
+        group_objs = ContactGroup.query.order_by(ContactGroup.id.asc()).all()
+
+    groups_data = []
+    for g in group_objs:
+        count = Contact.query.filter_by(group_name=g.name).count()
+        groups_data.append({
+            'id': g.id,
+            'name': g.name,
+            'count': count
+        })
+
+    group_list = [g['name'] for g in groups_data]
 
     total_count = len(campaigns)
     running_count = sum(1 for c in campaigns if c.status == 'Đang gửi')
@@ -28,6 +45,7 @@ def list_campaigns():
         'campaigns.html',
         campaigns=campaigns,
         templates=templates,
+        groups=groups_data,
         group_list=group_list,
         total_count=total_count,
         running_count=running_count
