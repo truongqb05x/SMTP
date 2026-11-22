@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mẫu email (Templates) · Gmail Marketing</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #f4f6f9; color: #212529; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 0.925rem; }
+    .navbar-classic { background-color: #1e293b; border-bottom: 2px solid #0d6efd; min-height: 52px; }
+    .navbar-classic .navbar-brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.3px; color: #ffffff; }
+    .navbar-classic .navbar-nav { align-items: center; gap: 2px; }
+    .navbar-classic .nav-link { font-size: 0.88rem; padding: 0.4rem 0.75rem !important; border-radius: 4px; color: #cbd5e1; white-space: nowrap; display: inline-flex; align-items: center; transition: all 0.15s ease-in-out; }
+    .navbar-classic .nav-link:hover { color: #ffffff; background-color: rgba(255, 255, 255, 0.1); }
+    .navbar-classic .nav-link.active { color: #ffffff !important; background-color: #0d6efd; font-weight: 500; }
+    .card { border: 1px solid #dee2e6; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); background-color: #ffffff; }
+    .card-header { background-color: #f8f9fa; border-bottom: 1px solid #dee2e6; font-weight: 600; font-size: 0.95rem; padding: 0.75rem 1rem; }
+    .table th { background-color: #f1f5f9; color: #475569; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600; border-top: none; }
+    .table td { vertical-align: middle; font-size: 0.88rem; }
+    .badge-classic { font-weight: 500; padding: 0.35em 0.65em; border-radius: 3px; }
+    .preview-box { border: 1px dashed #cbd5e1; background: #fafafa; border-radius: 4px; padding: 15px; min-height: 120px; font-size: 0.85rem; }
+    footer { background-color: #ffffff; border-top: 1px solid #dee2e6; font-size: 0.85rem; color: #6c757d; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV MENU -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-classic py-1 sticky-top">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand d-flex align-items-center me-3 me-xl-4 py-1" href="index.html" title="Gmail Marketing">
+        <i class="bi bi-envelope-paper-fill text-primary fs-4"></i>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-speedometer2 me-1"></i> Tổng quan</a></li>
+          <li class="nav-item"><a class="nav-link" href="campaigns.html"><i class="bi bi-send me-1"></i> Chiến dịch</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacts.html"><i class="bi bi-people me-1"></i> Người nhận</a></li>
+          <li class="nav-item"><a class="nav-link active" href="email-templates.html"><i class="bi bi-file-earmark-text me-1"></i> Mẫu email</a></li>
+          <li class="nav-item"><a class="nav-link" href="logs.html"><i class="bi bi-clock-history me-1"></i> Nhật ký gửi</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-gear me-1"></i> Cấu hình
+            </a>
+            <ul class="dropdown-menu shadow-sm">
+              <li><a class="dropdown-item" href="settings-smtp.html"><i class="bi bi-server me-2"></i>Cài đặt SMTP / Gmail API</a></li>
+              <li><a class="dropdown-item" href="settings-quota.html"><i class="bi bi-speedometer me-2"></i>Giới hạn tốc độ gửi (Throttle)</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="settings-blacklist.html"><i class="bi bi-shield-slash me-2"></i>Danh sách chặn (Blacklist)</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center py-1">
+          <div class="dropdown">
+            <button class="btn btn-outline-secondary text-light btn-sm rounded-circle d-flex align-items-center justify-content-center p-0" type="button" data-bs-toggle="dropdown" title="Tài khoản: admin@domain.com" style="width: 32px; height: 32px;">
+              <i class="bi bi-person-circle fs-6"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <li class="dropdown-header text-dark fw-bold">admin@domain.com</li>
+              <li><a class="dropdown-item" href="settings-smtp.html"><i class="bi bi-person me-2"></i>Hồ sơ &amp; SMTP</a></li>
+              <li><a class="dropdown-item" href="settings-quota.html"><i class="bi bi-sliders me-2"></i>Cấu hình gửi</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SUB-HEADER -->
+  <div class="bg-white border-bottom py-2 mb-4">
+    <div class="container-fluid px-lg-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="fw-semibold text-secondary">
+        <i class="bi bi-file-earmark-code me-1"></i> Quản lý thư viện mẫu thư HTML &amp; Văn bản
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-outline-secondary btn-sm" onclick="location.reload();">
+          <i class="bi bi-arrow-clockwise me-1"></i> Tải lại
+        </button>
+        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#newTemplateModal">
+          <i class="bi bi-plus-circle me-1"></i> Tạo mẫu thư mới
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="container-fluid px-lg-4 mb-5">
+    <!-- Gợi ý các thẻ Merge Tags -->
+    <div class="alert alert-info py-2 small mb-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
+      <div>
+        <i class="bi bi-info-circle me-1"></i> Các thẻ thay thế tự động hỗ trợ trong mẫu:
+        <code>{{fullname}}</code> (Họ tên), <code>{{email}}</code> (Địa chỉ nhận), <code>{{company}}</code> (Công ty), <code>{{unsubscribe_url}}</code> (Link hủy nhận thư).
+      </div>
+      <span class="badge bg-primary">Hỗ trợ HTML5 &amp; Inline CSS</span>
+    </div>
+
+    <!-- Danh sách mẫu thư dạng lưới cổ điển -->
+    <div class="row g-3 mb-4">
+      <!-- Mẫu 1 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span class="text-truncate fw-semibold">Khuyến mãi mùa hè 2025</span>
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle">HTML</span>
+          </div>
+          <div class="card-body">
+            <div class="preview-box mb-3">
+              <div class="fw-bold mb-1">Xin chào {{fullname}},</div>
+              <p class="text-muted mb-2">Đừng bỏ lỡ chương trình ưu đãi lớn nhất mùa hè từ công ty chúng tôi...</p>
+              <div class="text-center py-2 bg-light border rounded text-primary fw-semibold small">[NÚT: NHẬN MÃ GIẢM 30%]</div>
+            </div>
+            <div class="text-muted small">
+              <div><i class="bi bi-clock me-1"></i>Cập nhật: 20/04/2025</div>
+              <div><i class="bi bi-send me-1"></i>Đang dùng trong: <strong>1 chiến dịch</strong></div>
+            </div>
+          </div>
+          <div class="card-footer bg-white d-flex justify-content-between py-2">
+            <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#previewModal"><i class="bi bi-eye me-1"></i>Xem trước</button>
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-secondary" title="Sửa code"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-outline-secondary" title="Nhân bản"><i class="bi bi-copy"></i></button>
+              <button class="btn btn-outline-danger" title="Xóa"><i class="bi bi-trash"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mẫu 2 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span class="text-truncate fw-semibold">Bản tin thông báo nội bộ</span>
+            <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">Văn bản</span>
+          </div>
+          <div class="card-body">
+            <div class="preview-box mb-3">
+              <div class="fw-bold mb-1">Kính gửi toàn thể Cán bộ nhân viên,</div>
+              <p class="text-muted mb-2">Ban giám đốc xin gửi tới anh/chị bản tin tóm tắt kết quả hoạt động tháng vừa qua và kế hoạch...</p>
+              <div class="small text-muted border-top pt-2">Phòng Nhân sự &amp; Truyền thông</div>
+            </div>
+            <div class="text-muted small">
+              <div><i class="bi bi-clock me-1"></i>Cập nhật: 18/04/2025</div>
+              <div><i class="bi bi-send me-1"></i>Đang dùng trong: <strong>1 chiến dịch</strong></div>
+            </div>
+          </div>
+          <div class="card-footer bg-white d-flex justify-content-between py-2">
+            <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye me-1"></i>Xem trước</button>
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-secondary" title="Sửa code"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-outline-secondary" title="Nhân bản"><i class="bi bi-copy"></i></button>
+              <button class="btn btn-outline-danger" title="Xóa"><i class="bi bi-trash"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mẫu 3 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span class="text-truncate fw-semibold">Thư tri ân khách hàng thân thiết</span>
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle">HTML</span>
+          </div>
+          <div class="card-body">
+            <div class="preview-box mb-3">
+              <div class="fw-bold mb-1">Kính gửi Quý khách {{fullname}},</div>
+              <p class="text-muted mb-2">Cảm ơn Quý khách đã luôn đồng hành cùng chúng tôi. Dưới đây là quà tặng đặc quyền VIP...</p>
+              <div class="text-center py-2 bg-light border rounded text-success fw-semibold small">[VOUCHER: VIPGIFT2025]</div>
+            </div>
+            <div class="text-muted small">
+              <div><i class="bi bi-clock me-1"></i>Cập nhật: 15/04/2025</div>
+              <div><i class="bi bi-send me-1"></i>Đang dùng trong: <strong>1 chiến dịch</strong></div>
+            </div>
+          </div>
+          <div class="card-footer bg-white d-flex justify-content-between py-2">
+            <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye me-1"></i>Xem trước</button>
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-secondary" title="Sửa code"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-outline-secondary" title="Nhân bản"><i class="bi bi-copy"></i></button>
+              <button class="btn btn-outline-danger" title="Xóa"><i class="bi bi-trash"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL TẠO MẪU MỚI -->
+  <div class="modal fade" id="newTemplateModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title fs-6 fw-bold"><i class="bi bi-plus-circle me-2 text-primary"></i>Soạn thảo mẫu email mới</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="row g-3 mb-3">
+              <div class="col-md-8">
+                <label class="form-label small fw-semibold">Tên mẫu thư <span class="text-danger">*</span></label>
+                <input type="text" class="form-control form-control-sm" placeholder="VD: Thư chào mừng khách hàng mới" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold">Định dạng</label>
+                <select class="form-select form-select-sm">
+                  <option selected>HTML Email</option>
+                  <option>Văn bản thuần (Plain text)</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold">Tiêu đề email mặc định</label>
+                <input type="text" class="form-control form-control-sm" placeholder="Nhập tiêu đề thư (Subject)...">
+              </div>
+              <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label class="form-label small fw-semibold mb-0">Mã nguồn HTML / Nội dung</label>
+                  <div class="small text-muted">Chèn nhanh: <a href="#" class="text-decoration-none me-1"><code>{{fullname}}</code></a> <a href="#" class="text-decoration-none"><code>{{email}}</code></a></div>
+                </div>
+                <textarea class="form-control font-monospace" rows="10" placeholder="<html><body><h1>Chào {{fullname}},</h1><p>Nội dung thư...</p></body></html>"></textarea>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer bg-light py-2">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Hủy</button>
+          <button type="button" id="btnSaveTemplate" class="btn btn-primary btn-sm"><i class="bi bi-save me-1"></i>Lưu mẫu thư</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL XEM TRƯỚC (PREVIEW) -->
+  <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title fs-6 fw-bold"><i class="bi bi-eye me-2 text-primary"></i>Xem trước mẫu thư với dữ liệu giả lập</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="p-3 bg-light border-bottom small">
+            <div><strong>Người gửi:</strong> Bộ phận Chăm sóc Khách hàng &lt;marketing@domain.com&gt;</div>
+            <div><strong>Người nhận:</strong> Nguyễn Văn An &lt;nguyen.van.a@example.com&gt;</div>
+            <div><strong>Tiêu đề:</strong> <span id="previewSubject">[Ưu đãi đặc biệt] Dành riêng cho Nguyễn Văn An</span></div>
+          </div>
+          <div class="p-4" id="previewBodyContainer" style="background-color: #ffffff; min-height: 250px;">
+            <!-- Nội dung thư HTML render -->
+          </div>
+        </div>
+        <div class="modal-footer bg-light py-2">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="py-3 mt-auto">
+    <div class="container-fluid px-lg-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div><strong>Hệ thống Gmail Marketing</strong> · Phiên bản 2.1.0 &copy; 2025</div>
+      <div class="d-flex gap-3 small text-muted">
+        <span><i class="bi bi-hdd-network me-1"></i>Máy chủ: 127.0.0.1:587</span>
+        <span><i class="bi bi-shield-check me-1"></i>SSL/TLS: Hoạt động</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/js/sim-logic.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const grid = document.querySelector('.row.g-3.mb-4');
+      const previewModal = new bootstrap.Modal(document.getElementById('previewModal'));
+      const previewSubject = document.getElementById('previewSubject');
+      const previewBody = document.getElementById('previewBodyContainer');
+
+      // 1. Thao tác trên từng thẻ mẫu thư
+      function bindTemplateActions() {
+        // Nút xem trước
+        grid.querySelectorAll('button:has(.bi-eye)').forEach(btn => {
+          btn.onclick = function() {
+            const card = this.closest('.card');
+            const title = card.querySelector('.fw-semibold').textContent.trim();
+            const previewText = card.querySelector('.preview-box').innerHTML;
+
+            // Thay thế biến merge tags mẫu
+            const rendered = previewText
+              .replace(/{{fullname}}/g, '<strong class="text-primary">Nguyễn Văn An</strong>')
+              .replace(/{{email}}/g, 'nguyen.van.a@example.com')
+              .replace(/{{company}}/g, 'Công ty Cổ phần ABC');
+
+            previewSubject.textContent = `[Bản tin] ${title} gửi tới Nguyễn Văn An`;
+            previewBody.innerHTML = rendered;
+            previewModal.show();
+          };
+        });
+
+        // Nút nhân bản
+        grid.querySelectorAll('button[title="Nhân bản"]').forEach(btn => {
+          btn.onclick = function() {
+            const col = this.closest('.col-md-6');
+            const clone = col.cloneNode(true);
+            const titleEl = clone.querySelector('.fw-semibold');
+            titleEl.textContent += ' (Bản sao)';
+            grid.appendChild(clone);
+            bindTemplateActions();
+            showToast('Đã nhân bản mẫu email thành công!', 'success');
+          };
+        });
+
+        // Nút xóa
+        grid.querySelectorAll('button[title="Xóa"]').forEach(btn => {
+          btn.onclick = function() {
+            const card = this.closest('.card');
+            const title = card.querySelector('.fw-semibold').textContent.trim();
+            if (confirm(`Bạn có chắc muốn xóa mẫu thư "${title}"?`)) {
+              this.closest('.col-md-6').remove();
+              showToast(`Đã xóa mẫu thư "${title}".`, 'danger');
+            }
+          };
+        });
+      }
+      bindTemplateActions();
+
+      // 2. Tạo mẫu thư mới
+      const btnSave = document.getElementById('btnSaveTemplate');
+      if (btnSave) {
+        btnSave.onclick = function() {
+          const modalEl = document.getElementById('newTemplateModal');
+          const nameInput = modalEl.querySelector('input[required]');
+          const contentArea = modalEl.querySelector('textarea');
+
+          if (!nameInput.value.trim()) {
+            alert('Vui lòng nhập tên mẫu thư!');
+            nameInput.focus();
+            return;
+          }
+
+          const name = nameInput.value.trim();
+          const content = contentArea.value.trim() || 'Xin chào {{fullname}}, nội dung thư mẫu mới tạo.';
+
+          const col = document.createElement('div');
+          col.className = 'col-md-6 col-lg-4';
+          col.innerHTML = `
+            <div class="card h-100">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <span class="text-truncate fw-semibold">${name}</span>
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle">HTML</span>
+              </div>
+              <div class="card-body">
+                <div class="preview-box mb-3">
+                  ${content.slice(0, 150)}...
+                </div>
+                <div class="text-muted small">
+                  <div><i class="bi bi-clock me-1"></i>Vừa tạo xong</div>
+                  <div><i class="bi bi-send me-1"></i>Đang dùng trong: <strong>0 chiến dịch</strong></div>
+                </div>
+              </div>
+              <div class="card-footer bg-white d-flex justify-content-between py-2">
+                <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye me-1"></i>Xem trước</button>
+                <div class="btn-group btn-group-sm">
+                  <button class="btn btn-outline-secondary" title="Sửa code"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-outline-secondary" title="Nhân bản"><i class="bi bi-copy"></i></button>
+                  <button class="btn btn-outline-danger" title="Xóa"><i class="bi bi-trash"></i></button>
+                </div>
+              </div>
+            </div>
+          `;
+          grid.appendChild(col);
+          bindTemplateActions();
+
+          const modal = bootstrap.Modal.getInstance(modalEl);
+          if (modal) modal.hide();
+
+          showToast(`Đã lưu thành công mẫu thư "<strong>${name}</strong>"!`, 'success');
+        };
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách người nhận · Gmail Marketing</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #f4f6f9; color: #212529; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 0.925rem; }
+    .navbar-classic { background-color: #1e293b; border-bottom: 2px solid #0d6efd; min-height: 52px; }
+    .navbar-classic .navbar-brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.3px; color: #ffffff; }
+    .navbar-classic .navbar-nav { align-items: center; gap: 2px; }
+    .navbar-classic .nav-link { font-size: 0.88rem; padding: 0.4rem 0.75rem !important; border-radius: 4px; color: #cbd5e1; white-space: nowrap; display: inline-flex; align-items: center; transition: all 0.15s ease-in-out; }
+    .navbar-classic .nav-link:hover { color: #ffffff; background-color: rgba(255, 255, 255, 0.1); }
+    .navbar-classic .nav-link.active { color: #ffffff !important; background-color: #0d6efd; font-weight: 500; }
+    .card { border: 1px solid #dee2e6; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); background-color: #ffffff; }
+    .card-header { background-color: #f8f9fa; border-bottom: 1px solid #dee2e6; font-weight: 600; font-size: 0.95rem; padding: 0.75rem 1rem; }
+    .table th { background-color: #f1f5f9; color: #475569; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600; border-top: none; }
+    .table td { vertical-align: middle; font-size: 0.88rem; }
+    .badge-classic { font-weight: 500; padding: 0.35em 0.65em; border-radius: 3px; }
+    footer { background-color: #ffffff; border-top: 1px solid #dee2e6; font-size: 0.85rem; color: #6c757d; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV MENU -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-classic py-1 sticky-top">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand d-flex align-items-center me-3 me-xl-4 py-1" href="index.html" title="Gmail Marketing">
+        <i class="bi bi-envelope-paper-fill text-primary fs-4"></i>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-speedometer2 me-1"></i> Tổng quan</a></li>
+          <li class="nav-item"><a class="nav-link" href="campaigns.html"><i class="bi bi-send me-1"></i> Chiến dịch</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contacts.html"><i class="bi bi-people me-1"></i> Người nhận</a></li>
+          <li class="nav-item"><a class="nav-link" href="email-templates.html"><i class="bi bi-file-earmark-text me-1"></i> Mẫu email</a></li>
+          <li class="nav-item"><a class="nav-link" href="logs.html"><i class="bi bi-clock-history me-1"></i> Nhật ký gửi</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-gear me-1"></i> Cấu hình
+            </a>
+            <ul class="dropdown-menu shadow-sm">
+              <li><a class="dropdown-item" href="settings-smtp.html"><i class="bi bi-server me-2"></i>Cài đặt SMTP / Gmail API</a></li>
+              <li><a class="dropdown-item" href="settings-quota.html"><i class="bi bi-speedometer me-2"></i>Giới hạn tốc độ gửi (Throttle)</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="settings-blacklist.html"><i class="bi bi-shield-slash me-2"></i>Danh sách chặn (Blacklist)</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center py-1">
+          <div class="dropdown">
+            <button class="btn btn-outline-secondary text-light btn-sm rounded-circle d-flex align-items-center justify-content-center p-0" type="button" data-bs-toggle="dropdown" title="Tài khoản: admin@domain.com" style="width: 32px; height: 32px;">
+              <i class="bi bi-person-circle fs-6"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <li class="dropdown-header text-dark fw-bold">admin@domain.com</li>
+              <li><a class="dropdown-item" href="settings-smtp.html"><i class="bi bi-person me-2"></i>Hồ sơ &amp; SMTP</a></li>
+              <li><a class="dropdown-item" href="settings-quota.html"><i class="bi bi-sliders me-2"></i>Cấu hình gửi</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SUB-HEADER -->
+  <div class="bg-white border-bottom py-2 mb-4">
+    <div class="container-fluid px-lg-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="fw-semibold text-secondary">
+        <i class="bi bi-people-fill me-1"></i> Quản lý danh sách liên hệ &amp; Nhóm người nhận
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-outline-secondary btn-sm" onclick="location.reload();">
+          <i class="bi bi-arrow-clockwise me-1"></i> Tải lại
+        </button>
+        <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#importModal">
+          <i class="bi bi-file-earmark-excel me-1"></i> Nhập từ Excel / CSV
+        </button>
+        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addContactModal">
+          <i class="bi bi-person-plus me-1"></i> Thêm người nhận
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="container-fluid px-lg-4 mb-5">
+    <!-- 4 Khối thống kê nhanh nhóm liên hệ -->
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-md-3">
+        <div class="card p-3">
+          <div class="text-muted small text-uppercase fw-semibold">Tổng liên hệ</div>
+          <div class="fs-4 fw-bold text-dark my-1">12,500</div>
+          <div class="small text-muted">Trong toàn bộ cơ sở dữ liệu</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-3">
+        <div class="card p-3" style="border-left: 3px solid #198754;">
+          <div class="text-muted small text-uppercase fw-semibold">Đang nhận tin (Active)</div>
+          <div class="fs-4 fw-bold text-success my-1">11,840</div>
+          <div class="small text-muted">94.7% liên hệ hợp lệ</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-3">
+        <div class="card p-3" style="border-left: 3px solid #ffc107;">
+          <div class="text-muted small text-uppercase fw-semibold">Hủy nhận tin (Unsubscribed)</div>
+          <div class="fs-4 fw-bold text-warning-emphasis my-1">410</div>
+          <div class="small text-muted">Tự động loại khi gửi</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-3">
+        <div class="card p-3" style="border-left: 3px solid #dc3545;">
+          <div class="text-muted small text-uppercase fw-semibold">Email lỗi / Bounced</div>
+          <div class="fs-4 fw-bold text-danger my-1">250</div>
+          <div class="small text-muted">Hộp thư không tồn tại</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Danh sách người nhận -->
+    <div class="card mb-4">
+      <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <ul class="nav nav-pills card-header-pills small">
+          <li class="nav-item"><a class="nav-link active py-1 px-3" href="#">Tất cả (12,500)</a></li>
+          <li class="nav-item"><a class="nav-link py-1 px-3" href="#">Khách hàng thân thiết (3,800)</a></li>
+          <li class="nav-item"><a class="nav-link py-1 px-3" href="#">Toàn bộ khách hàng (12,500)</a></li>
+          <li class="nav-item"><a class="nav-link py-1 px-3" href="#">Nhân sự nội bộ (250)</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <input type="text" class="form-control form-control-sm" placeholder="Tìm theo tên hoặc email..." style="width: 230px;">
+          <button class="btn btn-secondary btn-sm"><i class="bi bi-search"></i></button>
+        </div>
+      </div>
+
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover mb-0">
+            <thead>
+              <tr>
+                <th style="width: 4%;" class="text-center"><input type="checkbox" class="form-check-input"></th>
+                <th style="width: 25%;">Họ và tên</th>
+                <th style="width: 25%;">Địa chỉ Email</th>
+                <th style="width: 18%;">Nhóm danh bạ</th>
+                <th style="width: 13%;">Ngày thêm</th>
+                <th style="width: 10%;">Trạng thái</th>
+                <th style="width: 5%;" class="text-end">Sửa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-center"><input type="checkbox" class="form-check-input"></td>
+                <td class="fw-medium">Nguyễn Văn An</td>
+                <td><code>nguyen.van.a@example.com</code></td>
+                <td><span class="badge bg-primary-subtle text-primary border border-primary-subtle">Khách hàng VIP</span></td>
+                <td>12/03/2025</td>
+                <td><span class="badge bg-success-subtle text-success border border-success-subtle badge-classic">Hoạt động</span></td>
+                <td class="text-end"><button class="btn btn-sm btn-outline-secondary py-0 px-1"><i class="bi bi-pencil"></i></button></td>
+              </tr>
+              <tr>
+                <td class="text-center"><input type="checkbox" class="form-check-input"></td>
+                <td class="fw-medium">Trần Thị Bích</td>
+                <td><code>tran.thi.b@example.com</code></td>
+                <td><span class="badge bg-info-subtle text-info-emphasis border border-info-subtle">Nhân sự nội bộ</span></td>
+                <td>15/01/2025</td>
+                <td><span class="badge bg-success-subtle text-success border border-success-subtle badge-classic">Hoạt động</span></td>
+                <td class="text-end"><button class="btn btn-sm btn-outline-secondary py-0 px-1"><i class="bi bi-pencil"></i></button></td>
+              </tr>
+              <tr>
+                <td class="text-center"><input type="checkbox" class="form-check-input"></td>
+                <td class="fw-medium">Lê Minh Cường</td>
+                <td><code>le.c@example.com</code></td>
+                <td><span class="badge bg-light text-dark border">Khách hàng chung</span></td>
+                <td>28/02/2025</td>
+                <td><span class="badge bg-success-subtle text-success border border-success-subtle badge-classic">Hoạt động</span></td>
+                <td class="text-end"><button class="btn btn-sm btn-outline-secondary py-0 px-1"><i class="bi bi-pencil"></i></button></td>
+              </tr>
+              <tr>
+                <td class="text-center"><input type="checkbox" class="form-check-input"></td>
+                <td class="fw-medium">Phạm Đức Dũng</td>
+                <td><code>pham.d@example.com</code></td>
+                <td><span class="badge bg-primary-subtle text-primary border border-primary-subtle">Khách hàng VIP</span></td>
+                <td>05/04/2025</td>
+                <td><span class="badge bg-success-subtle text-success border border-success-subtle badge-classic">Hoạt động</span></td>
+                <td class="text-end"><button class="btn btn-sm btn-outline-secondary py-0 px-1"><i class="bi bi-pencil"></i></button></td>
+              </tr>
+              <tr>
+                <td class="text-center"><input type="checkbox" class="form-check-input"></td>
+                <td class="fw-medium">Hoàng Thị Mai Em</td>
+                <td><code>hoang.e@example.com</code></td>
+                <td><span class="badge bg-light text-dark border">Khách hàng chung</span></td>
+                <td>10/02/2025</td>
+                <td><span class="badge bg-danger-subtle text-danger border border-danger-subtle badge-classic">Bounced</span></td>
+                <td class="text-end"><button class="btn btn-sm btn-outline-secondary py-0 px-1"><i class="bi bi-pencil"></i></button></td>
+              </tr>
+              <tr>
+                <td class="text-center"><input type="checkbox" class="form-check-input"></td>
+                <td class="fw-medium">Vũ Hải Phong</td>
+                <td><code>vu.f@example.com</code></td>
+                <td><span class="badge bg-primary-subtle text-primary border border-primary-subtle">Khách hàng VIP</span></td>
+                <td>18/03/2025</td>
+                <td><span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle badge-classic">Hủy nhận tin</span></td>
+                <td class="text-end"><button class="btn btn-sm btn-outline-secondary py-0 px-1"><i class="bi bi-pencil"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card-footer bg-white d-flex justify-content-between align-items-center py-2">
+        <div class="small text-muted">Hiển thị 6 / 12,500 liên hệ</div>
+        <ul class="pagination pagination-sm mb-0">
+          <li class="page-item disabled"><a class="page-link" href="#">&laquo; Trước</a></li>
+          <li class="page-item active"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+          <li class="page-item"><a class="page-link" href="#">3</a></li>
+          <li class="page-item"><a class="page-link" href="#">Sau &raquo;</a></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL THÊM LIÊN HỆ -->
+  <div class="modal fade" id="addContactModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title fs-6 fw-bold"><i class="bi bi-person-plus me-2 text-primary"></i>Thêm người nhận mới</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Họ và tên</label>
+              <input type="text" class="form-control form-control-sm" placeholder="VD: Nguyễn Văn A">
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Địa chỉ Email <span class="text-danger">*</span></label>
+              <input type="email" class="form-control form-control-sm" placeholder="email.nhan@gmail.com" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Phân loại nhóm</label>
+              <select class="form-select form-select-sm">
+                <option>Khách hàng thân thiết</option>
+                <option>Toàn bộ khách hàng</option>
+                <option>Nhân sự nội bộ</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Số điện thoại / Ghi chú (tùy chọn)</label>
+              <input type="text" class="form-control form-control-sm" placeholder="0912...">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer bg-light py-2">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
+          <button type="button" class="btn btn-primary btn-sm"><i class="bi bi-save me-1"></i>Lưu thông tin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL IMPORT EXCEL -->
+  <div class="modal fade" id="importModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title fs-6 fw-bold"><i class="bi bi-file-earmark-excel me-2 text-success"></i>Nhập danh bạ từ tệp Excel / CSV</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Chọn tệp (.csv, .xlsx, .xls)</label>
+            <input type="file" class="form-control form-control-sm" accept=".csv, .xlsx, .xls">
+            <div class="form-text small mt-1">Cột dữ liệu yêu cầu: <code>email</code>, <code>fullname</code>, <code>group</code></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Gán vào nhóm danh bạ</label>
+            <select class="form-select form-select-sm">
+              <option>Theo cột trong file Excel</option>
+              <option>Khách hàng thân thiết</option>
+              <option>Toàn bộ khách hàng</option>
+              <option>Nhân sự nội bộ</option>
+            </select>
+          </div>
+          <div class="form-check small mb-2">
+            <input class="form-check-input" type="checkbox" id="skipExisting" checked>
+            <label class="form-check-label" for="skipExisting">Tự động bỏ qua các email đã tồn tại trong hệ thống</label>
+          </div>
+        </div>
+        <div class="modal-footer bg-light py-2">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Hủy</button>
+          <button type="button" id="btnStartImport" class="btn btn-success btn-sm"><i class="bi bi-upload me-1"></i>Bắt đầu nạp dữ liệu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="py-3 mt-auto">
+    <div class="container-fluid px-lg-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div><strong>Hệ thống Gmail Marketing</strong> · Phiên bản 2.1.0 &copy; 2025</div>
+      <div class="d-flex gap-3 small text-muted">
+        <span><i class="bi bi-hdd-network me-1"></i>Máy chủ: 127.0.0.1:587</span>
+        <span><i class="bi bi-shield-check me-1"></i>SSL/TLS: Hoạt động</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/js/sim-logic.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const searchInput = document.querySelector('input[placeholder*="Tìm theo tên"]');
+      const tableBody = document.querySelector('table tbody');
+      const tabLinks = document.querySelectorAll('.card-header-pills .nav-link');
+      let currentFilterGroup = 'Tất cả';
+
+      // 1. Lọc theo tab nhóm và tìm kiếm
+      function filterContacts() {
+        const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+        tableBody.querySelectorAll('tr').forEach(row => {
+          const text = row.innerText.toLowerCase();
+          const matchQuery = !query || text.includes(query);
+          let matchGroup = true;
+          if (currentFilterGroup !== 'Tất cả') {
+            matchGroup = text.includes(currentFilterGroup.toLowerCase());
+          }
+          row.style.display = matchQuery && matchGroup ? '' : 'none';
+        });
+      }
+
+      tabLinks.forEach(tab => {
+        tab.onclick = function(e) {
+          e.preventDefault();
+          tabLinks.forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          const groupName = this.textContent.split('(')[0].trim();
+          currentFilterGroup = groupName;
+          filterContacts();
+        };
+      });
+
+      if (searchInput) searchInput.addEventListener('input', filterContacts);
+
+      // 2. Chọn tất cả checkbox
+      const checkAll = document.querySelector('th input[type="checkbox"]');
+      if (checkAll) {
+        checkAll.onchange = function() {
+          tableBody.querySelectorAll('td input[type="checkbox"]').forEach(chk => {
+            chk.checked = checkAll.checked;
+          });
+        };
+      }
+
+      // 3. Xóa người nhận
+      function bindDeleteButtons() {
+        tableBody.querySelectorAll('button:has(.bi-pencil)').forEach(btn => {
+          // Add a delete button right next to edit
+          if (!btn.parentElement.querySelector('.btn-delete-contact')) {
+            const delBtn = document.createElement('button');
+            delBtn.className = 'btn btn-sm btn-outline-danger py-0 px-1 ms-1 btn-delete-contact';
+            delBtn.title = 'Xóa người nhận';
+            delBtn.innerHTML = '<i class="bi bi-trash"></i>';
+            delBtn.onclick = function() {
+              const tr = this.closest('tr');
+              const name = tr.querySelectorAll('td')[1].textContent.trim();
+              if (confirm(`Bạn có muốn xóa người nhận "${name}" khỏi danh bạ?`)) {
+                tr.remove();
+                showToast(`Đã xóa liên hệ ${name}.`, 'danger');
+              }
+            };
+            btn.parentElement.appendChild(delBtn);
+          }
+        });
+      }
+      bindDeleteButtons();
+
+      // 4. Thêm người nhận mới
+      const addContactModalEl = document.getElementById('addContactModal');
+      if (addContactModalEl) {
+        const btnSaveContact = addContactModalEl.querySelector('.btn-primary');
+        btnSaveContact.onclick = function() {
+          const form = addContactModalEl.querySelector('form');
+          const emailInput = form.querySelector('input[type="email"]');
+          const nameInput = form.querySelector('input[type="text"]');
+          const groupSelect = form.querySelector('select');
+
+          if (!emailInput.value.trim()) {
+            alert('Vui lòng nhập địa chỉ email hợp lệ!');
+            emailInput.focus();
+            return;
+          }
+
+          const name = nameInput.value.trim() || 'Chưa đặt tên';
+          const email = emailInput.value.trim();
+          const group = groupSelect.value;
+
+          const modal = bootstrap.Modal.getInstance(addContactModalEl);
+          if (modal) modal.hide();
+
+          const tr = document.createElement('tr');
+          tr.className = 'table-light';
+          tr.innerHTML = `
+            <td class="text-center"><input type="checkbox" class="form-check-input"></td>
+            <td class="fw-medium">${name}</td>
+            <td><code>${email}</code></td>
+            <td><span class="badge bg-primary-subtle text-primary border border-primary-subtle">${group}</span></td>
+            <td>Hôm nay</td>
+            <td><span class="badge bg-success-subtle text-success border border-success-subtle badge-classic">Hoạt động</span></td>
+            <td class="text-end"><button class="btn btn-sm btn-outline-secondary py-0 px-1"><i class="bi bi-pencil"></i></button></td>
+          `;
+          tableBody.insertBefore(tr, tableBody.firstChild);
+          bindDeleteButtons();
+          showToast(`Đã thêm thành công người nhận <strong>${email}</strong>!`, 'success');
+        };
+      }
+
+      // 5. Giả lập Import từ Excel / CSV
+      const btnStartImport = document.getElementById('btnStartImport');
+      if (btnStartImport) {
+        btnStartImport.onclick = function() {
+          const modalEl = document.getElementById('importModal');
+          const fileInput = modalEl.querySelector('input[type="file"]');
+          const groupSelect = modalEl.querySelector('select').value;
+
+          btnStartImport.disabled = true;
+          btnStartImport.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Đang nạp 1,200 dòng...';
+
+          setTimeout(() => {
+            btnStartImport.disabled = false;
+            btnStartImport.innerHTML = '<i class="bi bi-upload me-1"></i>Bắt đầu nạp dữ liệu';
+
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            if (modal) modal.hide();
+
+            showToast(`Nhập dữ liệu thành công! Đã nạp <strong>1,200 liên hệ mới</strong> vào nhóm "${groupSelect}".`, 'success');
+          }, 1500);
+        };
+      }
+    });
+  </script>
+</body>
+</html>
